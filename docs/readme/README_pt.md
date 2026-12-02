@@ -51,7 +51,7 @@ Descreva uma página ou um pequeno app e clique em **Iniciar criação**. Cada p
 <br><sub>A página que ele construiu.</sub>
 </div>
 
-**Estudar um site público.** O TwinStudio pode olhar uma página pública do jeito que um visitante a vê (capturas de tela, cores, fontes, layout, títulos) e usar isso como objetivo. Depois ele compara a sua criação com o original e a refina rodada após rodada. O modo Sala limpa guarda só o que um visitante consegue ver. O modo Profundo também guarda o HTML e as folhas de estilo da página, e é feito para o seu próprio site ou para um que você tenha permissão para estudar.
+**Estudar um site público.** O TwinStudio pode olhar uma página pública do jeito que um visitante a vê (capturas de tela, cores, fontes, layout, títulos) e usar isso como objetivo. Depois ele compara a sua criação com o original e a refina rodada após rodada. O modo Essencial guarda só o que um visitante consegue ver. O modo Completo também guarda o HTML e as folhas de estilo da página, e é feito para o seu próprio site ou para um que você tenha permissão para estudar.
 
 ### Jogos: Godot 4, Rust, Unreal Engine 5 e Unity 6
 
@@ -111,7 +111,7 @@ O TwinStudio precisa do Windows 10 ou 11 (64 bits).
 
 **Qual IA devo usar?** Um modelo local é grátis e privado se o seu PC tiver uma boa placa de vídeo. Para jogos, um agente de programação como Claude Code ou OpenCode faz o melhor trabalho.
 
-**Ele copia sites?** Ele estuda a aparência de uma página pública e constrói a sua própria versão. Use o modo Profundo apenas no seu próprio site ou em um que você tenha permissão para estudar.
+**Ele copia sites?** Ele estuda a aparência de uma página pública e constrói a sua própria versão. Use o modo Completo apenas no seu próprio site ou em um que você tenha permissão para estudar.
 
 **A beta é segura?** O código feito por IA roda em uma janela bloqueada ou em uma caixa de segurança, e o TwinStudio nunca instala nada por conta própria. Nenhum sistema de segurança é perfeito, então só construa e execute coisas que você se sinta à vontade para rodar no seu PC.
 

@@ -51,7 +51,7 @@ Kirjelda lehte või väikest rakendust ja vajuta **Alusta ehitust**. Iga projekt
 <br><sub>Leht, mille see ehitas.</sub>
 </div>
 
-**Uuri avalikku veebisaiti.** TwinStudio oskab vaadata avalikku lehte nii, nagu külastaja seda näeb (ekraanipildid, värvid, fondid, paigutus, pealkirjad), ja kasutada seda eesmärgina. Seejärel võrdleb see sinu ehitust originaaliga ja täiustab seda voor-voorult. Puhta ruumi režiim hoiab alles ainult selle, mida külastaja näeb. Sügav režiim hoiab alles ka lehe HTML-i ja stiililehed ning on mõeldud sinu enda saidi või sellise saidi jaoks, mida sul on lubatud uurida.
+**Uuri avalikku veebisaiti.** TwinStudio oskab vaadata avalikku lehte nii, nagu külastaja seda näeb (ekraanipildid, värvid, fondid, paigutus, pealkirjad), ja kasutada seda eesmärgina. Seejärel võrdleb see sinu ehitust originaaliga ja täiustab seda voor-voorult. Põgus režiim hoiab alles ainult selle, mida külastaja näeb. Täielik režiim hoiab alles ka lehe HTML-i ja stiililehed ning on mõeldud sinu enda saidi või sellise saidi jaoks, mida sul on lubatud uurida.
 
 ### Mängud: Godot 4, Rust, Unreal Engine 5 ja Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio vajab Windows 10 või 11 (64-bitine).
 
 **Millist tehisintellekti peaksin kasutama?** Kohalik mudel on tasuta ja privaatne, kui sinu arvutis on hea graafikakaart. Mängude jaoks teeb parima töö programmeerimisagent, näiteks Claude Code või OpenCode.
 
-**Kas see kopeerib veebisaite?** See uurib, kuidas avalik leht välja näeb, ja ehitab sinu enda versiooni. Kasuta sügavat režiimi ainult oma saidi või sellise saidi jaoks, mida sul on lubatud uurida.
+**Kas see kopeerib veebisaite?** See uurib, kuidas avalik leht välja näeb, ja ehitab sinu enda versiooni. Kasuta täielikku režiimi ainult oma saidi või sellise saidi jaoks, mida sul on lubatud uurida.
 
 **Kas beetaversiooni on ohutu käivitada?** Tehisintellekti kirjutatud kood töötab lukustatud aknas või turvakastis ja TwinStudio ei paigalda kunagi midagi omal käel. Ükski turvasüsteem pole täiuslik, seega ehita ja käivita ainult seda, mida julgeksid oma arvutis käivitada.
 

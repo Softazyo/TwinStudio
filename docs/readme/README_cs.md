@@ -51,7 +51,7 @@ Popište stránku nebo malou aplikaci a stiskněte **Spustit sestavení**. Každ
 <br><sub>Stránka, kterou vytvořilo.</sub>
 </div>
 
-**Prostudujte veřejný web.** TwinStudio se umí podívat na veřejnou stránku tak, jak ji vidí návštěvník (snímky obrazovky, barvy, písma, rozvržení, nadpisy), a použít to jako cíl. Pak porovná vaše sestavení s originálem a kolo po kole ho vylepšuje. Režim Čistá místnost si ponechá jen to, co vidí návštěvník. Režim Hloubkový si ponechá i HTML a styly stránky a je určen pro váš vlastní web nebo web, který smíte studovat.
+**Prostudujte veřejný web.** TwinStudio se umí podívat na veřejnou stránku tak, jak ji vidí návštěvník (snímky obrazovky, barvy, písma, rozvržení, nadpisy), a použít to jako cíl. Pak porovná vaše sestavení s originálem a kolo po kole ho vylepšuje. Režim Letmý si ponechá jen to, co vidí návštěvník. Režim Úplný si ponechá i HTML a styly stránky a je určen pro váš vlastní web nebo web, který smíte studovat.
 
 ### Hry: Godot 4, Rust, Unreal Engine 5 a Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio potřebuje Windows 10 nebo 11 (64bitové).
 
 **Kterou AI mám použít?** Místní model je zdarma a soukromý, pokud má váš počítač dobrou grafickou kartu. Na hry odvede nejlepší práci programovací agent, například Claude Code nebo OpenCode.
 
-**Kopíruje weby?** Prostuduje, jak veřejná stránka vypadá, a vytvoří vaši vlastní verzi. Režim Hloubkový používejte jen pro svůj vlastní web nebo web, který smíte studovat.
+**Kopíruje weby?** Prostuduje, jak veřejná stránka vypadá, a vytvoří vaši vlastní verzi. Režim Úplný používejte jen pro svůj vlastní web nebo web, který smíte studovat.
 
 **Je bezpečné betaverzi spouštět?** Kód od AI běží v uzamčeném okně nebo v bezpečnostní schránce a TwinStudio nikdy nic samo neinstaluje. Žádný bezpečnostní systém není dokonalý, proto vytvářejte a spouštějte jen to, co byste bez obav spustili na svém počítači.
 

@@ -51,7 +51,7 @@ Bir sayfayı veya küçük bir uygulamayı anlatın ve **Derlemeyi başlat** dü
 <br><sub>Yaptığı sayfa.</sub>
 </div>
 
-**Herkese açık bir web sitesini inceleyin.** TwinStudio herkese açık bir sayfaya bir ziyaretçinin gördüğü gibi bakabilir (ekran görüntüleri, renkler, yazı tipleri, yerleşim, başlıklar) ve bunu hedef olarak kullanabilir. Ardından yaptığınız sürümü orijinalle karşılaştırır ve tur tur iyileştirir. Temiz oda modu yalnızca bir ziyaretçinin görebildiklerini saklar. Derin mod sayfanın HTML'ini ve stil sayfalarını da saklar; kendi siteniz ya da incelemenize izin verilen bir site için tasarlanmıştır.
+**Herkese açık bir web sitesini inceleyin.** TwinStudio herkese açık bir sayfaya bir ziyaretçinin gördüğü gibi bakabilir (ekran görüntüleri, renkler, yazı tipleri, yerleşim, başlıklar) ve bunu hedef olarak kullanabilir. Ardından yaptığınız sürümü orijinalle karşılaştırır ve tur tur iyileştirir. Hızlı bakış modu yalnızca bir ziyaretçinin görebildiklerini saklar. Tam mod sayfanın HTML'ini ve stil sayfalarını da saklar; kendi siteniz ya da incelemenize izin verilen bir site için tasarlanmıştır.
 
 ### Oyunlar: Godot 4, Rust, Unreal Engine 5 ve Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio, Windows 10 veya 11 (64 bit) gerektirir.
 
 **Hangi yapay zekayı kullanmalıyım?** Bilgisayarınızda iyi bir ekran kartı varsa yerel bir model ücretsizdir ve gizliliğinizi korur. Oyunlar için Claude Code veya OpenCode gibi bir kodlama ajanı en iyi işi çıkarır.
 
-**Web sitelerini kopyalıyor mu?** Herkese açık bir sayfanın nasıl göründüğünü inceler ve kendi sürümünüzü yapar. Derin modu yalnızca kendi siteniz ya da incelemenize izin verilen bir site için kullanın.
+**Web sitelerini kopyalıyor mu?** Herkese açık bir sayfanın nasıl göründüğünü inceler ve kendi sürümünüzü yapar. Tam modu yalnızca kendi siteniz ya da incelemenize izin verilen bir site için kullanın.
 
 **Betayı çalıştırmak güvenli mi?** Yapay zekanın yazdığı kod kilitli bir pencerede veya bir güvenlik kutusunda çalışır ve TwinStudio kendi başına hiçbir şey kurmaz. Hiçbir güvenlik sistemi kusursuz değildir; bu yüzden yalnızca bilgisayarınızda çalıştırmaktan içiniz rahat olan şeyleri yapın ve çalıştırın.
 

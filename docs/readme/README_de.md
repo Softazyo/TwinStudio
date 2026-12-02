@@ -51,7 +51,7 @@ Beschreibe eine Seite oder eine kleine App und drücke **Build starten**. Jedes 
 <br><sub>Die Seite, die dabei entstanden ist.</sub>
 </div>
 
-**Eine öffentliche Website untersuchen.** TwinStudio kann sich eine öffentliche Seite so ansehen, wie ein Besucher sie sieht (Screenshots, Farben, Schriften, Layout, Überschriften), und das als Ziel nehmen. Danach vergleicht es deinen Build mit dem Original und verbessert ihn Runde für Runde. Der Modus Reinraum behält nur, was ein Besucher sehen kann. Der Modus Gründlich behält auch das HTML und die Stylesheets der Seite und ist für deine eigene Website gedacht oder für eine, die du untersuchen darfst.
+**Eine öffentliche Website untersuchen.** TwinStudio kann sich eine öffentliche Seite so ansehen, wie ein Besucher sie sieht (Screenshots, Farben, Schriften, Layout, Überschriften), und das als Ziel nehmen. Danach vergleicht es deinen Build mit dem Original und verbessert ihn Runde für Runde. Der Modus Überblick behält nur, was ein Besucher sehen kann. Der Modus Vollständig behält auch das HTML und die Stylesheets der Seite und ist für deine eigene Website gedacht oder für eine, die du untersuchen darfst.
 
 ### Spiele: Godot 4, Rust, Unreal Engine 5 und Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio braucht Windows 10 oder 11 (64-Bit).
 
 **Welche KI soll ich verwenden?** Ein lokales Modell ist kostenlos und privat, wenn dein PC eine gute Grafikkarte hat. Für Spiele liefert ein Coding-Agent wie Claude Code oder OpenCode die besten Ergebnisse.
 
-**Kopiert es Websites?** Es untersucht, wie eine öffentliche Seite aussieht, und baut deine eigene Version. Verwende den Modus Gründlich nur für deine eigene Website oder für eine, die du untersuchen darfst.
+**Kopiert es Websites?** Es untersucht, wie eine öffentliche Seite aussieht, und baut deine eigene Version. Verwende den Modus Vollständig nur für deine eigene Website oder für eine, die du untersuchen darfst.
 
 **Ist die Beta sicher?** KI-Code läuft in einem abgeschotteten Fenster oder in einer Sicherheitsbox, und TwinStudio installiert nie selbst etwas. Kein Sicherheitssystem ist perfekt, also baue und starte nur Dinge, die du auf deinem PC ausführen möchtest.
 

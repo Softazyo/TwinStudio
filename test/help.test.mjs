@@ -106,9 +106,9 @@ test('the search filter matches question and answer text, ignores case and accen
   assert.equal(help.foldText('Éléments Ñandú İstanbul'), 'elements nandu istanbul', 'accents and case');
   // Arabic: plain words, and the same words written with short vowels or another hamza.
   const arabic = entries('ar');
-  const clean = help.helpMatches(arabic, 'الغرفة النظيفة');
+  const clean = help.helpMatches(arabic, 'سطحي');
   assert.ok(clean.includes('help-q-study-modes'), 'Skimmed in Arabic');
-  assert.deepEqual(help.helpMatches(arabic, 'الغُرفة النَّظيفة'), clean, 'short vowels are ignored');
+  assert.deepEqual(help.helpMatches(arabic, 'سَطْحِيّ'), clean, 'short vowels are ignored');
   assert.ok(help.helpMatches(arabic, 'الاضافات').includes('help-q-plugins-what'), 'a bare alef finds «الإضافات»');
   assert.ok(help.helpMatches(arabic, 'Ghidra').includes('help-q-trouble-ghidra'), 'Latin names inside Arabic text');
   assert.deepEqual(help.helpMatches(arabic, 'كلمةغيرموجودة'), []);

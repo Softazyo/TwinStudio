@@ -51,7 +51,7 @@ Descrivi una pagina o una piccola app e premi **Avvia build**. Ogni progetto tie
 <br><sub>La pagina che ha costruito.</sub>
 </div>
 
-**Studiare un sito web pubblico.** TwinStudio può guardare una pagina pubblica come la vede un visitatore (schermate, colori, caratteri, layout, titoli) e usarla come obiettivo. Poi confronta la tua build con l'originale e la perfeziona un giro dopo l'altro. La modalità Camera bianca conserva solo ciò che un visitatore può vedere. La modalità Approfondito conserva anche l'HTML e i fogli di stile della pagina, ed è pensata per il tuo sito o per uno che hai il permesso di studiare.
+**Studiare un sito web pubblico.** TwinStudio può guardare una pagina pubblica come la vede un visitatore (schermate, colori, caratteri, layout, titoli) e usarla come obiettivo. Poi confronta la tua build con l'originale e la perfeziona un giro dopo l'altro. La modalità Essenziale conserva solo ciò che un visitatore può vedere. La modalità Completo conserva anche l'HTML e i fogli di stile della pagina, ed è pensata per il tuo sito o per uno che hai il permesso di studiare.
 
 ### Giochi: Godot 4, Rust, Unreal Engine 5 e Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio richiede Windows 10 o 11 (64 bit).
 
 **Quale IA dovrei usare?** Un modello locale è gratuito e privato se il tuo PC ha una buona scheda grafica. Per i giochi, un agente di programmazione come Claude Code o OpenCode fa il lavoro migliore.
 
-**Copia i siti web?** Studia come appare una pagina pubblica e costruisce la tua versione. Usa la modalità Approfondito solo per il tuo sito o per uno che hai il permesso di studiare.
+**Copia i siti web?** Studia come appare una pagina pubblica e costruisce la tua versione. Usa la modalità Completo solo per il tuo sito o per uno che hai il permesso di studiare.
 
 **La beta è sicura?** Il codice scritto dall'IA viene eseguito in una finestra blindata o in una scatola di sicurezza, e TwinStudio non installa mai nulla da solo. Nessun sistema di sicurezza è perfetto, quindi costruisci ed esegui solo ciò che ti senti tranquillo di eseguire sul tuo PC.
 

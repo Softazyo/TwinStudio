@@ -51,7 +51,7 @@ Décrivez une page ou une petite application et appuyez sur **Lancer la construc
 <br><sub>La page obtenue.</sub>
 </div>
 
-**Étudier un site web public.** TwinStudio peut regarder une page publique comme la voit un visiteur (captures d'écran, couleurs, polices, mise en page, titres) et s'en servir comme objectif. Il compare ensuite votre construction avec l'original et l'affine tour après tour. Le mode Salle blanche ne garde que ce qu'un visiteur peut voir. Le mode Approfondi garde aussi le HTML et les feuilles de style de la page ; il est prévu pour votre propre site ou pour un site que vous avez le droit d'étudier.
+**Étudier un site web public.** TwinStudio peut regarder une page publique comme la voit un visiteur (captures d'écran, couleurs, polices, mise en page, titres) et s'en servir comme objectif. Il compare ensuite votre construction avec l'original et l'affine tour après tour. Le mode Aperçu ne garde que ce qu'un visiteur peut voir. Le mode Complet garde aussi le HTML et les feuilles de style de la page ; il est prévu pour votre propre site ou pour un site que vous avez le droit d'étudier.
 
 ### Jeux : Godot 4, Rust, Unreal Engine 5 et Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio nécessite Windows 10 ou 11 (64 bits).
 
 **Quelle IA dois-je utiliser ?** Un modèle local est gratuit et privé si votre PC a une bonne carte graphique. Pour les jeux, un agent de code comme Claude Code ou OpenCode fait le meilleur travail.
 
-**Est-ce que ça copie des sites web ?** Il étudie l'apparence d'une page publique et construit votre propre version. N'utilisez le mode Approfondi que pour votre propre site ou pour un site que vous avez le droit d'étudier.
+**Est-ce que ça copie des sites web ?** Il étudie l'apparence d'une page publique et construit votre propre version. N'utilisez le mode Complet que pour votre propre site ou pour un site que vous avez le droit d'étudier.
 
 **La bêta est-elle sûre ?** Le code écrit par l'IA tourne dans une fenêtre verrouillée ou dans une boîte de sécurité, et TwinStudio n'installe jamais rien de lui-même. Aucun système de sécurité n'est parfait : ne construisez et ne lancez que ce que vous êtes à l'aise de faire tourner sur votre PC.
 

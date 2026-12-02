@@ -51,7 +51,7 @@ Describe una página o una pequeña app y pulsa **Iniciar compilación**. Cada p
 <br><sub>La página que construyó.</sub>
 </div>
 
-**Estudiar un sitio web público.** TwinStudio puede mirar una página pública tal como la ve un visitante (capturas de pantalla, colores, fuentes, diseño, títulos) y usarla como objetivo. Después compara tu compilación con el original y la mejora ronda a ronda. El modo Sala limpia guarda solo lo que un visitante puede ver. El modo Profundo también guarda el HTML y las hojas de estilo de la página, y está pensado para tu propio sitio o para uno que tengas permiso para estudiar.
+**Estudiar un sitio web público.** TwinStudio puede mirar una página pública tal como la ve un visitante (capturas de pantalla, colores, fuentes, diseño, títulos) y usarla como objetivo. Después compara tu compilación con el original y la mejora ronda a ronda. El modo Vistazo guarda solo lo que un visitante puede ver. El modo Completo también guarda el HTML y las hojas de estilo de la página, y está pensado para tu propio sitio o para uno que tengas permiso para estudiar.
 
 ### Juegos: Godot 4, Rust, Unreal Engine 5 y Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio necesita Windows 10 u 11 (64 bits).
 
 **¿Qué IA debo usar?** Un modelo local es gratis y privado si tu PC tiene una buena tarjeta gráfica. Para juegos, un agente de programación como Claude Code u OpenCode hace el mejor trabajo.
 
-**¿Copia sitios web?** Estudia cómo se ve una página pública y construye tu propia versión. Usa el modo Profundo solo para tu propio sitio o para uno que tengas permiso para estudiar.
+**¿Copia sitios web?** Estudia cómo se ve una página pública y construye tu propia versión. Usa el modo Completo solo para tu propio sitio o para uno que tengas permiso para estudiar.
 
 **¿Es segura la beta?** El código hecho por IA se ejecuta en una ventana bloqueada o en una caja de seguridad, y TwinStudio nunca instala nada por su cuenta. Ningún sistema de seguridad es perfecto, así que construye y ejecuta solo lo que te parezca bien ejecutar en tu PC.
 

@@ -51,7 +51,7 @@ Mô tả một trang hoặc một ứng dụng nhỏ rồi bấm **Bắt đầu 
 <br><sub>Trang mà nó đã xây dựng.</sub>
 </div>
 
-**Nghiên cứu một trang web công khai.** TwinStudio có thể xem một trang công khai theo cách khách truy cập nhìn thấy (ảnh chụp màn hình, màu sắc, phông chữ, bố cục, tiêu đề) và lấy đó làm mục tiêu. Sau đó nó so sánh bản dựng của bạn với bản gốc và cải thiện qua từng vòng. Chế độ Phòng sạch chỉ giữ những gì khách truy cập nhìn thấy. Chế độ Chuyên sâu giữ thêm HTML và biểu định kiểu của trang, và dành cho trang của chính bạn hoặc trang bạn được phép nghiên cứu.
+**Nghiên cứu một trang web công khai.** TwinStudio có thể xem một trang công khai theo cách khách truy cập nhìn thấy (ảnh chụp màn hình, màu sắc, phông chữ, bố cục, tiêu đề) và lấy đó làm mục tiêu. Sau đó nó so sánh bản dựng của bạn với bản gốc và cải thiện qua từng vòng. Chế độ Xem lướt chỉ giữ những gì khách truy cập nhìn thấy. Chế độ Đầy đủ giữ thêm HTML và biểu định kiểu của trang, và dành cho trang của chính bạn hoặc trang bạn được phép nghiên cứu.
 
 ### Trò chơi: Godot 4, Rust, Unreal Engine 5 và Unity 6
 
@@ -111,7 +111,7 @@ TwinStudio cần Windows 10 hoặc 11 (64-bit).
 
 **Tôi nên dùng AI nào?** Mô hình cục bộ miễn phí và riêng tư nếu PC của bạn có card đồ họa tốt. Với trò chơi, một tác tử lập trình như Claude Code hoặc OpenCode làm tốt nhất.
 
-**Nó có sao chép trang web không?** Nó nghiên cứu giao diện của một trang công khai và xây dựng phiên bản của riêng bạn. Chỉ dùng chế độ Chuyên sâu cho trang của chính bạn hoặc trang bạn được phép nghiên cứu.
+**Nó có sao chép trang web không?** Nó nghiên cứu giao diện của một trang công khai và xây dựng phiên bản của riêng bạn. Chỉ dùng chế độ Đầy đủ cho trang của chính bạn hoặc trang bạn được phép nghiên cứu.
 
 **Chạy bản beta có an toàn không?** Mã do AI tạo chạy trong một cửa sổ bị khóa chặt hoặc trong hộp an toàn, và TwinStudio không bao giờ tự cài đặt bất cứ thứ gì. Không hệ thống an toàn nào là hoàn hảo, vì vậy chỉ xây dựng và chạy những gì bạn thấy yên tâm khi chạy trên PC của mình.
 
