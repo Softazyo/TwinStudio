@@ -45,7 +45,7 @@ test('game texts name every game engine, not Godot alone', async () => {
   for (const name of ['Godot 4', 'Rust', 'Unreal Engine 5', 'Unity 6']) assert.ok(en['engines.intro'].includes(name), name);
   assert.doesNotMatch(en['error.godotNoPreview'] + en['error.godotNoCompare'] + en['error.godotNotGodot'], /Godot/);
   const readme = await read('../README.md');
-  assert.match(readme, /Games in Godot 4, Rust, Unreal Engine 5 or Unity 6/);
+  assert.match(readme, /Games: Godot 4, Rust, Unreal Engine 5 and Unity 6/);
   assert.match(readme, /\*\*Unreal Engine 5\*\* for Unreal games/);
   assert.match(readme, /\*\*Unity 6\*\* for Unity games/);
 });

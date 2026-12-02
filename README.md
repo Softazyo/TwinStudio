@@ -1,34 +1,119 @@
+<div align="center">
+
+**English** · [العربية](docs/readme/README_ar.md) · [Deutsch](docs/readme/README_de.md) · [Español](docs/readme/README_es.md) · [Français](docs/readme/README_fr.md) · [Italiano](docs/readme/README_it.md) · [Português](docs/readme/README_pt.md) · [Türkçe](docs/readme/README_tr.md) · [Русский](docs/readme/README_ru.md) · [Čeština](docs/readme/README_cs.md) · [Eesti](docs/readme/README_et.md) · [ქართული](docs/readme/README_ka.md) · [日本語](docs/readme/README_ja.md) · [한국어](docs/readme/README_ko.md) · [简体中文](docs/readme/README_zh-CN.md) · [繁體中文](docs/readme/README_zh-TW.md) · [ไทย](docs/readme/README_th.md) · [Tiếng Việt](docs/readme/README_vi.md)
+
+<img src="assets/glass-mark.png" alt="TwinStudio logo" width="200">
+
 # TwinStudio
 
+### Make your own websites, apps, games and code tools with AI, on your own PC.
+
+**Describe it in your own words. Choose which AI builds it. Keep every version.**
+
+[![Latest release](https://img.shields.io/github/v/release/Softazyo/TwinStudio?include_prereleases&style=flat-square&label=release)](https://github.com/Softazyo/TwinStudio/releases)
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue?style=flat-square)](LICENSE)
+[![Windows 10 and 11, 64-bit](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4?style=flat-square&logo=windows&logoColor=white)](#install)
+[![18 languages](https://img.shields.io/badge/languages-18-8A2BE2?style=flat-square)](#18-languages)
+
+**[Download the beta](https://github.com/Softazyo/TwinStudio/releases/latest)** · [What it makes](#what-you-can-make) · [Install](#install) · [Privacy and safety](#your-pc-your-rules) · [FAQ](#faq)
+
+</div>
+
+> [!NOTE]
 > **Public beta.** TwinStudio works, but it is young. Expect rough edges, and please report what you find (see [Feedback](#feedback)).
+
+<div align="center">
+<img src="docs/assets/screenshots/home.png" alt="TwinStudio's start page: describe what you want to build, then pick Website, App, Original game or Code tool" width="1100">
+</div>
+
+---
 
 TwinStudio is a Windows desktop app for making your own websites, small apps, games and code tools with AI. You describe what you want, choose which AI builds it, and TwinStudio turns the result into a project you can preview, compare, change and keep in versions.
 
-You can use:
+You choose the AI:
 
 - a **local model** on your own PC (any OpenAI-compatible server, such as llama.cpp, LM Studio or Ollama),
 - a **model on your home network**,
 - a **cloud AI** with your own API key (OpenAI, Anthropic, Gemini, NVIDIA or OpenRouter),
 - a **coding agent** you already have installed (Claude Code or OpenCode).
 
-## What it does
+## What you can make
 
-- **Create a project.** Pick Website, App, Original game, Code tool or Start fresh, describe it, and press Start build.
-- **Study a public website.** TwinStudio can look at a public page the way a visitor sees it (screenshots, colours, fonts, layout, headings) and use that as a goal. It then compares your build with the original and refines it round by round. Skimmed mode keeps only what a visitor can see. Full mode also keeps the page's HTML and style sheets, and is meant for your own site or one you are allowed to study.
-- **Ask for a change.** Type what you want changed. Each change waits as a draft until you choose Keep or Discard, and older versions stay ready to use again.
-- **Games in Godot 4, Rust, Unreal Engine 5 or Unity 6.** A game built by a coding agent is a Godot 4 project, Rust code with [macroquad](https://macroquad.rs/), an Unreal Engine 5 C++ project or a Unity 6 C# project, picked under Game engine when you create it. TwinStudio checks it, sends errors back to the agent to fix, and lets you Play it (or open a Godot game in the Godot editor).
-- **Inspect software.** With the optional [REA](#optional-tools) tools installed, Advanced mode adds a workbench for looking inside programs.
-- **18 languages,** including Arabic (right to left).
+### Websites and apps
+
+Describe a page or a small app and press **Start build**. Every project keeps a log of what happened, how long it took, how many tokens the AI used and what it cost. **Ask for a change** in plain words: each change waits as a draft until you choose **Keep** or **Discard**, and any older version can be used again.
+
+<div align="center">
+<img src="docs/assets/screenshots/website-project.png" alt="A website project in TwinStudio: what happened, the plan, the change box, time, tokens and cost" width="900">
+<br><sub>The project page of a bakery website, built by a local model.</sub>
+<br><br>
+<img src="docs/assets/screenshots/website-result.png" alt="The bakery website TwinStudio built: header, welcome and bread menu with prices" width="720">
+<br><sub>The page it built.</sub>
+</div>
+
+**Study a public website.** TwinStudio can look at a public page the way a visitor sees it (screenshots, colours, fonts, layout, headings) and use that as a goal. It then compares your build with the original and refines it round by round. Skimmed mode keeps only what a visitor can see. Full mode also keeps the page's HTML and style sheets, and is meant for your own site or one you are allowed to study.
+
+### Games: Godot 4, Rust, Unreal Engine 5 and Unity 6
+
+A game built by a coding agent is a real project for its game engine: a Godot 4 project, Rust code with [macroquad](https://macroquad.rs/), an Unreal Engine 5 C++ project or a Unity 6 C# project. TwinStudio checks it, sends any errors back to the agent to fix, and lets you **Play** it. You can add your own pictures, sounds, 3D models and fonts for the AI to use.
+
+<div align="center">
+<img src="docs/assets/screenshots/game-project.png" alt="A Godot game project: fix rounds by the agent, Godot found no errors, the game's files and the Play button" width="900">
+<br><sub>The agent fixed two errors on its own; then Godot found none.</sub>
+<br><br>
+<img src="docs/assets/screenshots/game-play.png" alt="Star Catcher, a small Godot game made in TwinStudio: a rocket catching stars and dodging rocks" width="640">
+<br><sub>Star Catcher, playing in Godot.</sub>
+</div>
+
+### Look inside software
+
+With the optional [REA](https://github.com/morluto/rea) tools installed, **Inspect software** tells you what a program is made of: its file type, protections, signature, the libraries it uses and the engine it was built with. In **Advanced** mode the workbench lists every function, shows readable code, strings, imports, bytes and who calls what, and lets you ask a local AI what a function does.
+
+<div align="center">
+<img src="docs/assets/screenshots/workbench.png" alt="The Advanced workbench: a list of a program's functions and a graph of what calls a function and what it calls" width="900">
+<br><sub>The workbench showing what calls a function in notepad.exe, and what it calls.</sub>
+</div>
+
+### 18 languages
+
+English, العربية, Deutsch, Español, Français, Italiano, Português, Türkçe, Русский, Čeština, Eesti, ქართული, 日本語, 한국어, 简体中文, 繁體中文, ไทย and Tiếng Việt. Arabic turns the whole app right to left.
+
+<div align="center">
+<img src="docs/assets/screenshots/arabic.png" alt="TwinStudio in Arabic, laid out right to left" width="900">
+</div>
+
+## Your PC, your rules
+
+- **Local first.** Your projects stay on your PC. A cloud AI is used only after you agree, and TwinStudio shows what will be sent first.
+- **AI-made code is untrusted.** Pages preview in a locked-down window with no internet and no access to your files. Games are checked and played in a safety box (details in [Safety](#safety)).
+- **You stay in charge.** The AI can ask you questions before it builds, plugins ask before every tool call, and nothing is published or installed without you.
+
+<div align="center">
+<img src="docs/assets/screenshots/settings-ai.png" alt="Settings, AI Builders: local, home-network and cloud AIs, and coding agents" width="440">
+<img src="docs/assets/screenshots/settings-safety.png" alt="Settings, Safety: builder's questions, Auto mode, limits that never change and cloud sending" width="440">
+</div>
 
 ## Install
 
 TwinStudio needs Windows 10 or 11 (64-bit).
 
-1. Open the [Releases](../../releases) page and download the newest `TwinStudio-<version>-win-x64.zip`.
+1. Open the [Releases](https://github.com/Softazyo/TwinStudio/releases) page and download the newest `TwinStudio-<version>-win-x64.zip`.
 2. Optional but recommended: check the download's fingerprint. In PowerShell, run `Get-FileHash .\TwinStudio-<version>-win-x64.zip` and compare the result with the SHA-256 shown on the release page.
 3. Unzip it anywhere you like and run `TwinStudio.exe`. Keep the other files next to it.
 
 **"Windows protected your PC."** The beta is not code-signed yet, so Windows SmartScreen may warn you the first time. Choose **More info → Run anyway** only if you downloaded the zip from this project's Releases page and its fingerprint matches.
+
+## FAQ
+
+**Is it free?** Yes. TwinStudio is free and open source (GPL-3.0-only). A local AI costs nothing to use; a cloud AI is billed by its provider to your own key, and TwinStudio shows the cost.
+
+**Do I need an internet connection?** Not with a local AI. The internet is used only for things you choose: a cloud AI, studying a website, downloads from Settings → Engines, the update check and feedback forms.
+
+**Which AI should I use?** A local model is free and private if your PC has a good graphics card. For games, a coding agent such as Claude Code or OpenCode does the best work.
+
+**Does it copy websites?** It studies how a public page looks and builds your own version. Use Full mode only for your own site or one you are allowed to study.
+
+**Is the beta safe to run?** AI-made code runs in a locked-down window or a safety box, and TwinStudio never installs anything by itself. No safety system is perfect, so only build and run things you are comfortable running on your PC.
 
 ## Updates
 
