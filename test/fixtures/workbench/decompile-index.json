@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "target_sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+  "provider": {
+    "id": "ghidra",
+    "name": "Ghidra",
+    "version": "12.1.4"
+  },
+  "analysis_profile_digest": "b119a543d4f86946bc603a6525e3b8a3ef8e5f4ba621fca08cbc240d54fac7e3",
+  "layout": "address",
+  "layout_status": "address",
+  "latest_run": {
+    "resume": false,
+    "selected": 853,
+    "excluded": 0,
+    "selection": {
+      "name": null,
+      "namespace": null,
+      "address_start": null,
+      "address_end": null,
+      "limit": 5
+    },
+    "inventory_limitations": []
+  },
+  "limitations": [],
+  "functions": [
+    {
+      "address": "0x140001008",
+      "name": "FUN_140001008",
+      "status": "written",
+      "relative_path": "functions/0x140001008.c",
+      "sha256": "3764c955e879fdb9d1d2d682145e149bb6ac1ef4d7a98b1b1ee23a2553849944",
+      "provider_source": {
+        "status": "unknown",
+        "reason": "source_not_available"
+      },
+      "body": {
+        "available": true,
+        "ranges": [
+          {
+            "start": "0x140001008",
+            "end": "0x14000108c"
+          }
+        ],
+        "non_contiguous": false
+      },
+      "limitations": [
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output."
+      ]
+    },
+    {
+      "address": "0x140001094",
+      "name": "FUN_140001094",
+      "status": "written",
+      "relative_path": "functions/0x140001094.c",
+      "sha256": "31b46913af5287ba579dc1abed0cbf86e075c8a60e5d095c9f872ae3d301a10a",
+      "provider_source": {
+        "status": "unknown",
+        "reason": "source_not_available"
+      },
+      "body": {
+        "available": true,
+        "ranges": [
+          {
+            "start": "0x140001094",
+            "end": "0x1400011b3"
+          }
+        ],
+        "non_contiguous": false
+      },
+      "limitations": [
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output."
+      ]
+    },
+    {
+      "address": "0x140001260",
+      "name": "FUN_140001260",
+      "status": "failed",
+      "provider_source": {
+        "status": "unknown",
+        "reason": "source_not_available"
+      },
+      "body": {
+        "available": true,
+        "ranges": [
+          {
+            "start": "0x140001260",
+            "end": "0x1400012d7"
+          }
+        ],
+        "non_contiguous": false
+      },
+      "failure": {
+        "code": "decompile_failed",
+        "message": "Ghidra could not decompile this function."
+      },
+      "limitations": [
+        "Pseudocode is Ghidra decompiler output, not original source and not text-equivalent to Hopper output."
+      ]
+    },
+    {
+      "address": "0x140040000",
+      "name": "GetProcAddress",
+      "status": "external",
+      "body": {
+        "available": false,
+        "reason": "external"
+      }
+    }
+  ]
+}

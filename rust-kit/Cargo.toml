@@ -1,0 +1,18 @@
+# TwinStudio's Rust game kit: the one manifest every Rust game is built with. TwinStudio writes it into the game's
+# folder before each build (the coding agent's own Cargo.toml is replaced), so a game can use macroquad and nothing
+# else. Cargo.lock beside it pins every package and its SHA-256; Settings -> Engines downloads exactly those.
+[package]
+name = "twinstudio_game"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+macroquad = { version = "=0.4.16", default-features = false, features = ["audio"] }
+
+[profile.dev]
+opt-level = 1
+debug = false
+
+[profile.dev.package."*"]
+opt-level = 3

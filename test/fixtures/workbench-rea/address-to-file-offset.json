@@ -1,0 +1,26 @@
+{
+ "evidence_id": "ev_11bddc101c2701a86ca3eb48c8a1edcd9586908979871346683f7bf7a3c40083",
+ "operation": "address_to_file_offset",
+ "subject": {
+  "identity": {
+   "kind": "file",
+   "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+   "selection": null,
+   "format": "pe",
+   "architecture": "x86_64"
+  },
+  "name": "notepad.exe"
+ },
+ "provider": {
+  "id": "ghidra",
+  "name": "Ghidra",
+  "version": "12.2"
+ },
+ "normalized_result": {
+  "address": "0x140001094",
+  "file_offset": 4244
+ },
+ "limitations": [
+  "Offsets come from Ghidra source-byte mappings, not virtual-address arithmetic. Uninitialized memory, missing mappings and ambiguous mappings fail explicitly."
+ ]
+}

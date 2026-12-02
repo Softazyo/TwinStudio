@@ -1,0 +1,1141 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TwinStudio</title>
+<link rel="stylesheet" href="studio.css">
+<script src="assets/i18n/en.js" defer></script>
+<script src="assets/i18n/ar.js" defer></script>
+<script src="assets/i18n/de.js" defer></script>
+<script src="assets/i18n/ka.js" defer></script>
+<script src="assets/i18n/fr.js" defer></script>
+<script src="assets/i18n/it.js" defer></script>
+<script src="assets/i18n/ja.js" defer></script>
+<script src="assets/i18n/zh-CN.js" defer></script>
+<script src="assets/i18n/zh-TW.js" defer></script>
+<script src="assets/i18n/ru.js" defer></script>
+<script src="assets/i18n/ko.js" defer></script>
+<script src="assets/i18n/cs.js" defer></script>
+<script src="assets/i18n/es.js" defer></script>
+<script src="assets/i18n/vi.js" defer></script>
+<script src="assets/i18n/pt.js" defer></script>
+<script src="assets/i18n/tr.js" defer></script>
+<script src="assets/i18n/th.js" defer></script>
+<script src="assets/i18n/et.js" defer></script>
+<script src="assets/i18n.js" defer></script>
+<script src="assets/shortcuts.js" defer></script>
+<script src="assets/help.js" defer></script>
+<script src="studio.js" defer></script>
+<script src="assets/ui.js" defer></script>
+</head>
+<body data-view="home" data-flavor="fresh" data-mode="create" data-light="auto">
+<div class="orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+<aside id="update-card" class="update-card glass" aria-labelledby="update-card-text" hidden>
+  <p id="update-card-text" role="status"></p>
+  <details id="update-notes" hidden><summary data-i18n="update.notes">What’s new</summary><p id="update-notes-text" dir="auto"></p></details>
+  <div class="controls" id="update-ask-buttons" hidden><button type="button" class="primary" id="update-ask-yes" data-i18n="update.ask.yes">Check for updates</button><button type="button" id="update-ask-no" data-i18n="update.ask.no">Don’t check</button></div>
+  <div class="controls" id="update-found-buttons" hidden><button type="button" class="primary" id="update-download" data-i18n="update.download">Download</button><button type="button" id="update-later" data-i18n="update.later">Later</button></div>
+</aside>
+<main>
+  <aside class="workspace-rail glass">
+  <div class="brand"><img class="brand-dark" src="assets/glass-lockup.png" alt="TwinStudio"><img class="brand-light" src="assets/flat-color-lockup.png" alt="TwinStudio"></div>
+  <nav aria-label="Workflows" data-i18n-aria-label="nav.workflows" class="workflow-nav">
+    <button type="button" data-mode="create" aria-pressed="true"><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i><span data-i18n="nav.create">Create a project</span></button>
+    <button type="button" data-mode="project" aria-pressed="false"><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></i><span data-i18n="nav.project">Continue a project</span></button>
+    <button type="button" data-mode="inspect" aria-pressed="false"><i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="11.5" cy="11.5" r="3"/><path d="m14 14 2.5 2.5"/></svg></i><span data-i18n="nav.inspect">Inspect software</span></button>
+  </nav>
+  <section class="saved"><h2 data-i18n="saved.heading">Saved briefs</h2><div id="saved"></div></section>
+  <div class="rail-foot">
+    <div class="lighting" id="ui-lighting">
+      <span class="cap" id="ui-lighting-label" data-i18n="lighting.label">Lighting</span>
+      <div class="swatches" role="group" aria-labelledby="ui-lighting-label">
+        <button type="button" class="sw" data-light="auto" aria-pressed="true" title="Follow the section" aria-label="Lighting: follow the section" data-i18n-title="lighting.auto" data-i18n-aria-label="lighting.autoAria"></button>
+        <button type="button" class="sw" data-light="trio" aria-pressed="false" title="Three corners" aria-label="Lighting: three corners" data-i18n-title="lighting.trio" data-i18n-aria-label="lighting.trioAria"></button>
+        <button type="button" class="sw" data-light="twin" aria-pressed="false" title="Cyan and violet" aria-label="Lighting: cyan and violet" data-i18n-title="lighting.twin" data-i18n-aria-label="lighting.twinAria"></button>
+        <button type="button" class="sw" data-light="cyan" aria-pressed="false" title="Cyan" aria-label="Lighting: cyan" data-i18n-title="lighting.cyan" data-i18n-aria-label="lighting.cyanAria"></button>
+        <button type="button" class="sw" data-light="violet" aria-pressed="false" title="Violet" aria-label="Lighting: violet" data-i18n-title="lighting.violet" data-i18n-aria-label="lighting.violetAria"></button>
+        <button type="button" class="sw" data-light="off" aria-pressed="false" title="Lights off" aria-label="Lighting: off" data-i18n-title="lighting.off" data-i18n-aria-label="lighting.offAria"></button>
+      </div>
+      <input type="range" id="ui-glow" min="20" max="140" value="100" aria-label="Lighting strength" data-i18n-aria-label="lighting.strength">
+    </div>
+    <div class="controls">
+      <button id="open-settings" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg><span data-i18n="nav.settings">Settings</span></button>
+      <button id="open-help" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.700M12 17h.01"/></svg><span data-i18n="nav.help">Help</span></button>
+    </div>
+  </div>
+  </aside>
+  <header class="topbar glass" id="topbar" aria-label="Study mode and default AI" data-i18n-aria-label="topbar.label">
+    <div class="study-default" id="study-default" data-study-default="clean">
+      <label class="study-default-switch">
+        <svg class="ic study-default-icon" data-when="clean" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/></svg>
+        <svg class="ic study-default-icon" data-when="deep" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3" width="4.500" height="9" rx="1.200"/><path d="M9.750 12v3M12 7h2.500M6 18h7.500M4 21h16M15 21a6.500 6.500 0 0 0 .300-12.500"/></svg>
+        <span class="study-default-name" data-when="clean" data-i18n="study.clean">Skimmed</span>
+        <span class="study-default-name" data-when="deep" data-i18n="study.deep">Full</span>
+        <input type="checkbox" id="study-default-toggle" role="switch" aria-label="Full studies by default" data-i18n-aria-label="topbar.deepAria" aria-describedby="study-default-card">
+      </label>
+      <div class="topbar-card" id="study-default-card" role="tooltip">
+        <p data-card="clean" data-i18n="topbar.card.clean">Skimmed studies a site the way a visitor sees it: screenshots, colours, fonts, layout and visible text. Nothing inside the original is opened.</p>
+        <p data-card="deep" data-i18n="topbar.card.deep">Full also reads the original's own HTML, style sheets and requests, for a closer match. Use it for your own site or one you are allowed to study. The switch sets where new studies start; each study can still choose.</p>
+      </div>
+    </div>
+    <div class="study-default ui-mode" id="ui-mode" data-ui-mode="simple">
+      <label class="study-default-switch">
+        <svg class="ic study-default-icon" data-when="simple" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="15" height="15" rx="4"/><path d="M9 12h6"/></svg>
+        <svg class="ic study-default-icon" data-when="advanced" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span class="study-default-name" data-when="simple" data-i18n="ui.simple">Simple</span>
+        <span class="study-default-name" data-when="advanced" data-i18n="ui.advanced">Advanced</span>
+        <input type="checkbox" id="ui-mode-toggle" role="switch" aria-label="Advanced mode" data-i18n-aria-label="ui.aria" aria-describedby="ui-mode-card">
+      </label>
+      <div class="topbar-card" id="ui-mode-card" role="tooltip">
+        <p data-card="simple" data-i18n="ui.card.simple">Simple shows TwinStudio's everyday tools, with a Shortcuts button in the change box.</p>
+        <p data-card="advanced" data-i18n="ui.card.advanced">Advanced adds expert extras: step details, the full log, and the Inspect workbench for reading a program's code. Type / in the change box for shortcuts.</p>
+      </div>
+    </div>
+    <span class="topbar-space" aria-hidden="true"></span>
+    <button type="button" id="active-ai" class="active-ai" data-dot="auto">
+      <span class="active-ai-dot" aria-hidden="true"></span>
+      <span class="active-ai-caption" data-i18n="topbar.aiCaption">Default AI</span>
+      <span class="active-ai-name" id="active-ai-name" dir="auto"></span>
+      <span class="active-ai-tag" id="active-ai-tag" hidden data-i18n="topbar.localOnly">Local only</span>
+    </button>
+  </header>
+  <div class="workspace" id="workspace" hidden>
+    <div class="page-head">
+      <img class="brand-dark hello-mark" src="assets/glass-mark.png" alt=""><img class="brand-light hello-mark" src="assets/flat-color-mark.png" alt="">
+      <p class="eyebrow" id="ui-eyebrow"></p>
+      <h1 id="title"></h1>
+      <p id="description"></p>
+    </div>
+    <section class="panel glass lit">
+      <div id="sources" class="controls seg" aria-label="Inspection source" data-i18n-aria-label="inspect.sources">
+        <button type="button" data-source="local" aria-pressed="true" data-i18n="inspect.source.local">File or folder</button>
+        <button type="button" data-source="website" aria-pressed="false" data-i18n="inspect.source.website">Website</button>
+        <button type="button" data-source="evidence" aria-pressed="false" data-i18n="inspect.source.evidence">REA evidence</button>
+      </div>
+      <div id="picker">
+        <div class="controls"><button id="file" type="button" data-i18n="inspect.chooseFile">Choose file</button><button id="folder" type="button" data-i18n="common.chooseFolder">Choose folder</button></div>
+        <p id="path" dir="auto"></p>
+      </div>
+      <div id="inspector">
+        <div class="seg study-mode" role="radiogroup" aria-label="Inspection mode" data-i18n-aria-label="rea.mode">
+          <label title="Identifies the program from its headers and tables only" data-i18n-title="rea.clean.title"><input type="radio" name="inspectMode" value="clean" checked aria-describedby="inspect-engine"> <span data-i18n="study.clean">Skimmed</span></label>
+          <label title="Also asks REA for an overview, which may open the program in Ghidra" data-i18n-title="rea.deep.title"><input type="radio" name="inspectMode" value="deep" aria-describedby="inspect-engine"> <span data-i18n="study.deep">Full</span></label>
+        </div>
+        <button id="cancel-inspect" type="button" hidden data-i18n="rea.cancel">Cancel inspection</button>
+        <button id="inspect" class="primary" type="button" disabled data-i18n="inspect.run">Inspect target</button>
+        <p class="form-note inspect-engine" id="inspect-engine"></p>
+        <div id="workbench-offer" class="wb-offer advanced-only" hidden>
+          <button type="button" id="workbench-open" data-i18n="wb.open">Open in workbench</button>
+          <p class="form-note" id="workbench-offer-note"></p>
+        </div>
+      </div>
+      <form id="website" hidden>
+        <label><span data-i18n="inspect.websiteUrl">Website URL</span><input type="url" name="url" placeholder="https://example.com/" maxlength="2048" required dir="ltr"></label>
+        <button class="primary" data-i18n="inspect.websiteRun">Inspect website</button>
+        <div class="study-controls">
+          <div class="seg study-mode" role="radiogroup" aria-label="Study mode" data-i18n-aria-label="study.mode">
+            <label title="Keeps only what a visitor sees" data-i18n-title="study.clean.title"><input type="radio" name="studyMode" value="clean" checked aria-describedby="site-study-note"> <span data-i18n="study.clean">Skimmed</span></label>
+            <label title="Also keeps the page's own HTML, style sheets and requests" data-i18n-title="study.deep.title"><input type="radio" name="studyMode" value="deep" aria-describedby="site-study-note"> <span data-i18n="study.deep">Full</span></label>
+          </div>
+          <button type="button" id="study-site" data-i18n="study.run">Study website</button>
+          <p class="form-note study-note" id="site-study-note"><span data-study-note="clean" data-i18n="study.clean.note">Skimmed keeps only what a visitor sees: screenshots, colours, fonts, layout, headings, links, forms and text.</span> <span data-study-note="deep" data-i18n="study.deep.note">Full also keeps the page's own HTML, style sheets and requests. Use it for your own site or one you may study.</span></p>
+        </div>
+      </form>
+      <div id="evidence" hidden>
+        <p data-i18n="evidence.intro">Open an exported REA evidence record or bundle to review its provenance.</p>
+        <button type="button" id="import-evidence" data-i18n="evidence.open">Open REA JSON</button>
+      </div>
+      <form id="brief" hidden>
+        <fieldset id="project-kind">
+          <legend data-i18n="brief.kind">Project type</legend>
+          <div class="kind-grid seg">
+            <label title="Website" data-i18n-title="kind.website"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><input type="radio" name="kind" value="website"> <span data-i18n="kind.website">Website</span></label>
+            <label title="App" data-i18n-title="kind.app"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg><input type="radio" name="kind" value="app"> <span data-i18n="kind.app">App</span></label>
+            <label title="Original game" data-i18n-title="kind.game"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8h10a5 5 0 0 1 5 5v1a3 3 0 0 1-5.400 1.800l-.600-.800H8l-.600.800A3 3 0 0 1 2 14v-1a5 5 0 0 1 5-5z"/><path d="M7 11v3M5.500 12.500h3M16.500 12.500h.01"/></svg><input type="radio" name="kind" value="game"> <span data-i18n="kind.game">Original game</span></label>
+            <label title="Code tool" data-i18n-title="kind.code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.500 6l-3 12"/></svg><input type="radio" name="kind" value="code"> <span data-i18n="kind.code">Code tool</span></label>
+            <label title="Start fresh" data-i18n-title="kind.fresh" class="kind-fresh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="m19 16 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><input type="radio" name="kind" value="fresh" checked> <span data-i18n="kind.fresh">Start fresh</span></label>
+          </div>
+          <label id="app-platform" hidden><span data-i18n="brief.appPlatform">Target platform</span>
+            <select name="appPlatform" aria-describedby="app-platform-note" disabled>
+              <option value="" data-i18n="platform.any">Any platform</option>
+              <option value="Windows">Windows</option>
+              <option value="macOS">macOS</option>
+              <option value="Linux">Linux</option>
+              <option value="Android">Android</option>
+              <option value="iOS">iOS</option>
+              <option value="Web browser" data-i18n="platform.web">Web browser</option>
+            </select>
+            <span id="app-platform-note" class="form-note" data-i18n="brief.appPlatform.note">The target guides your brief. Builds are HTML prototypes.</span>
+          </label>
+          <label id="game-platform" hidden><span data-i18n="brief.gamePlatform">Target game platform</span>
+            <select name="gamePlatform" aria-describedby="game-platform-note" disabled>
+              <option value="" data-i18n="platform.any">Any platform</option>
+              <option value="Web browser" data-i18n="platform.web">Web browser</option>
+              <option value="Windows">Windows</option>
+              <option value="macOS">macOS</option>
+              <option value="Linux">Linux</option>
+              <option value="Android">Android</option>
+              <option value="iOS">iOS</option>
+            </select>
+            <span id="game-platform-note" class="form-note" data-i18n="brief.gamePlatform.note">The target guides your brief. The playable build runs in a browser. A coding agent builds a Godot, Rust, Unreal or Unity game instead, which plays in its own window.</span>
+          </label>
+          <label id="game-engine" hidden><span data-i18n="brief.gameEngine">Game engine</span>
+            <select name="gameEngine" aria-describedby="game-engine-note" disabled>
+              <option value="godot" data-i18n="brief.gameEngine.godot">Godot 4</option>
+              <option value="rust" data-i18n="brief.gameEngine.rust">Rust (macroquad)</option>
+              <option value="unreal" data-i18n="brief.gameEngine.unreal">Unreal Engine 5 (C++)</option>
+              <option value="unity" data-i18n="brief.gameEngine.unity">Unity 6 (C#)</option>
+            </select>
+            <span id="game-engine-note" class="form-note" data-i18n="brief.gameEngine.note">For a game a coding agent builds. Godot: scenes and scripts, checked with Godot. Rust: Rust code with macroquad. Unreal Engine: C++, the level built in code. Unity: C# scripts, the level built in code. Rust, Unreal and Unity games are built and run in TwinStudio’s safety box. Set the engine up in Settings → Engines first.</span>
+          </label>
+          <label id="code-tool-type" hidden><span data-i18n="brief.codeToolType">What kind of tool?</span>
+            <select name="codeToolType" disabled>
+              <option value="" data-i18n="tool.later">Choose later</option>
+              <option value="Calculator" data-i18n="tool.calculator">Calculator</option>
+              <option value="Text tool" data-i18n="tool.text">Text tool</option>
+              <option value="Data formatter" data-i18n="tool.formatter">Data formatter</option>
+              <option value="Other" data-i18n="tool.other">Other</option>
+            </select>
+          </label>
+          <div id="reference-url" hidden>
+            <label><span data-i18n="brief.referenceUrl">Reference URL (optional)</span><input type="url" name="referenceUrl" placeholder="https://example.com" maxlength="2048" dir="ltr"></label>
+            <button type="button" id="read-reference" data-i18n="brief.readReference">Read website details</button>
+            <div class="study-controls" id="study-controls">
+              <div class="seg study-mode" role="radiogroup" aria-label="Study mode" data-i18n-aria-label="study.mode">
+                <label title="Keeps only what a visitor sees" data-i18n-title="study.clean.title"><input type="radio" name="studyMode" value="clean" checked aria-describedby="study-mode-note"> <span data-i18n="study.clean">Skimmed</span></label>
+                <label title="Also keeps the page's own HTML, style sheets and requests" data-i18n-title="study.deep.title"><input type="radio" name="studyMode" value="deep" aria-describedby="study-mode-note"> <span data-i18n="study.deep">Full</span></label>
+              </div>
+              <button type="button" id="study-reference" data-i18n="study.run">Study website</button>
+              <p class="form-note study-note" id="study-mode-note"><span data-study-note="clean" data-i18n="study.clean.note">Skimmed keeps only what a visitor sees: screenshots, colours, fonts, layout, headings, links, forms and text.</span> <span data-study-note="deep" data-i18n="study.deep.note">Full also keeps the page's own HTML, style sheets and requests. Use it for your own site or one you may study.</span></p>
+            </div>
+          </div>
+          <details id="reference"><summary data-i18n="brief.referenceNotes">Reference notes</summary><label><span data-i18n="brief.inspiration">What should inspire this project?</span><textarea name="target" rows="2" maxlength="2048" dir="auto"></textarea></label></details>
+        </fieldset>
+        <fieldset class="prompt-fs">
+          <legend id="prompt-step"></legend>
+          <label class="name-label"><span data-i18n="brief.name">Project name</span><input name="name" required maxlength="100" dir="auto"></label>
+          <label class="prompt-label"><span data-i18n="brief.prompt">What should it do?</span><textarea name="prompt" required maxlength="8000" rows="4" dir="auto"></textarea></label>
+          <div class="composer-row">
+            <button type="button" id="attach"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m20 11.500-8 8a5 5 0 0 1-7-7l8.500-8.500a3.300 3.300 0 0 1 4.700 4.700L9.700 17.200a1.700 1.700 0 0 1-2.400-2.400L15 7"/></svg><span data-i18n="brief.attach">Attach images</span></button>
+            <button type="button" id="ui-continue" class="primary"><span data-i18n="brief.continue">Continue</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          </div>
+          <ul id="attachments" aria-label="Attached images" data-i18n-aria-label="brief.attachments"></ul>
+          <label class="check-row"><input type="checkbox" name="visualGoal" aria-describedby="visual-note" disabled> <span data-i18n="brief.visualGoal">Use images as a visual goal</span></label>
+          <p class="form-note" id="visual-note"></p>
+          <label class="tags-label"><span data-i18n="brief.tags">Tags</span><input name="tags" placeholder="Separate tags with commas" data-i18n-placeholder="brief.tags.placeholder" maxlength="250" dir="auto"></label>
+        </fieldset>
+        <div class="brief-foot">
+          <div class="builder-row">
+            <label><span data-i18n="brief.builder">Built by</span><select name="builder"><option value="automatic" data-i18n="builder.automatic">Automatic</option><option value="custom" data-i18n="builder.custom">Name a builder…</option></select></label>
+            <label id="builder-name" hidden><span data-i18n="brief.builderName">Builder name</span><input name="customBuilder" maxlength="80" dir="auto"></label>
+            <label id="agent-model-row" hidden><span data-i18n="brief.agentModel">Model</span><select name="agentModel" id="agent-model" dir="auto"></select></label>
+          </div>
+          <button class="primary start"><span data-i18n="brief.start">Start build</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+          <p class="form-note" id="builder-note"></p>
+        </div>
+      </form>
+      <div class="status-row"><p id="status" role="status"></p><button id="cancel-build" type="button" hidden data-i18n="status.cancelBuild">Cancel build</button><button id="cancel-study" type="button" hidden data-i18n="status.cancelStudy">Cancel study</button></div>
+      <ul id="build-queue" class="build-queue" aria-label="Builds in progress" data-i18n-aria-label="queue.title" hidden></ul>
+    </section>
+    <aside class="panel workspace-context glass">
+      <div class="pp-main" id="project-main">
+      <div class="pp-head" id="project-head" hidden>
+        <h2 id="project-name" dir="auto"></h2>
+        <span id="project-badge" class="pp-badge" data-state="none"></span>
+        <form id="rename-form" class="pp-rename" hidden>
+          <input id="rename-input" name="name" maxlength="100" required dir="auto" aria-label="Project name" data-i18n-aria-label="brief.name">
+          <button type="submit" class="primary" data-i18n="pp.rename.save">Save name</button>
+          <button type="button" id="rename-cancel" data-i18n="pp.rename.cancel">Cancel</button>
+        </form>
+      </div>
+      <h2 id="output-title"></h2>
+      <div class="twin-art" aria-hidden="true">
+        <div class="art a-fresh"><img class="brand-dark" src="assets/glass-mark.png" alt=""><img class="brand-light" src="assets/flat-color-mark.png" alt=""><p data-i18n="art.fresh">Your project appears here as it takes shape.</p></div>
+        <div class="art a-web"><div class="tabs"><span class="on" data-i18n="art.web.home">Home</span><span data-i18n="art.web.guide">Guide</span><span data-i18n="art.web.contact">Contact</span></div><div class="bar"><i></i><i></i><i></i><span dir="ltr">https://your-site.example</span></div><div class="hero"><b></b><em></em><u></u></div><div class="trio"><i></i><i></i><i></i></div></div>
+        <div class="art a-app"><div class="side"><i></i><i></i><i></i><i></i></div><div class="list"><div><b></b><u></u></div><div><b></b><u></u></div><div><b></b><u></u></div><div><b></b><u></u></div></div></div>
+        <div class="art a-game"><div class="hud"><span><span data-i18n="art.game.score">SCORE</span> 0420</span><span><span data-i18n="art.game.lives">LIVES</span> 03</span></div><div class="field"><i></i><i class="hot"></i><i></i><i class="warm"></i><i></i><i></i><i></i><i></i><i></i></div><div class="xp"><i></i></div><div class="hud"><span><span data-i18n="art.game.level">LEVEL</span> 03</span><span class="blink" data-i18n="art.game.start">PRESS START</span></div></div>
+        <pre class="art a-code" dir="ltr"><span class="c">// <span data-i18n="art.code.comment">your tool</span></span>
+<span class="k">format</span>(input) {
+  <span class="k">return</span> { <span class="s">"ok"</span>: true,
+           <span class="s">"lines"</span>: 42 }
+}
+<span class="c">&gt; <span data-i18n="art.code.ready">ready</span></span></pre>
+      </div>
+      <section id="project-feed" class="pp-feed" hidden aria-labelledby="project-activity-heading">
+        <h3 class="pp-sub" id="project-activity-heading" data-i18n="pp.whatHappened">What happened</h3>
+        <ol id="project-activity" class="pp-activity"></ol>
+        <div id="agent-progress" class="pp-agent" hidden>
+          <p class="cap" id="agent-progress-title" data-i18n="agents.progress.title">The coding agent is working</p>
+          <ol id="agent-progress-list" class="pp-agent-list" aria-labelledby="agent-progress-title" aria-live="polite"></ol>
+        </div>
+        <details id="project-details" class="pp-details advanced-only">
+          <summary data-i18n="pp.details">Details</summary>
+          <p class="form-note" data-i18n="pp.details.note">The numbers TwinStudio stored for each step, oldest first. Prompts, keys and pages are never stored here.</p>
+          <div class="pp-row"><button type="button" id="project-full-log" aria-pressed="false" data-i18n="pp.details.fullLog">Full log</button><span id="project-details-count" class="form-note"></span></div>
+          <ol id="project-details-list" class="pp-details-list"></ol>
+        </details>
+        <div id="project-error" class="pp-errcard" role="alert" hidden>
+          <strong id="project-error-title" dir="auto"></strong>
+          <p id="project-error-text" dir="auto"></p>
+          <div class="pp-row">
+            <button type="button" id="error-retry" class="primary" data-i18n="pp.err.retry">Try again</button>
+            <button type="button" id="error-other-ai" data-i18n="pp.err.otherAi">Use another AI</button>
+            <button type="button" id="error-keep" class="ghost"></button>
+          </div>
+        </div>
+        <section id="build-questions" class="pp-questions" hidden aria-labelledby="build-questions-heading">
+          <h3 class="pp-sub" id="build-questions-heading" data-i18n="pp.q.heading">The builder has questions</h3>
+          <p class="form-note" data-i18n="pp.q.intro">Pick an answer for each question, or let the AI decide. The build then continues with your answers.</p>
+          <ol id="build-questions-list" class="pp-q-list"></ol>
+          <div class="pp-row">
+            <button type="button" id="questions-build" class="primary" disabled data-i18n="pp.q.build">Build with my answers</button>
+            <button type="button" id="questions-decide" data-i18n="pp.q.decide">Let the AI decide</button>
+            <button type="button" id="questions-cancel" class="ghost" data-i18n="pp.q.cancel">Cancel build</button>
+          </div>
+        </section>
+        <section id="godot-card" class="pp-godot" hidden aria-labelledby="godot-card-heading">
+          <h3 class="pp-sub" id="godot-card-heading" data-i18n="godot.card.title">Godot game</h3>
+          <p id="godot-card-engine" class="cap"></p>
+          <p id="godot-card-check" class="pp-godot-check" role="status"></p>
+          <pre id="godot-card-errors" class="pp-godot-errors" dir="ltr" tabindex="0" hidden></pre>
+          <ul id="godot-card-files" class="pp-godot-files" aria-labelledby="godot-card-heading"></ul>
+          <p id="godot-card-files-note" class="form-note"></p>
+          <div class="pp-row">
+            <button type="button" id="godot-play" class="primary" data-i18n="godot.play">Play</button>
+            <button type="button" id="godot-open" data-i18n="godot.open">Open in Godot</button>
+            <button type="button" id="godot-folder" class="ghost" data-i18n="project.openFolder">Open folder</button>
+          </div>
+          <p class="form-note" id="godot-card-note" data-i18n="godot.card.note">A Godot game has no web preview: Play runs it in its own Godot window. Compare, Refine and Match my pictures work on web pages only, so they are off for this project.</p>
+        </section>
+        <section id="change-review" class="pp-review" hidden aria-labelledby="change-review-heading">
+          <h3 class="pp-sub" id="change-review-heading" data-i18n="cr.heading">Review the change</h3>
+          <p class="cap" data-i18n="cr.requestLabel">Your request</p>
+          <p id="change-review-request" class="pp-review-request" dir="auto"></p>
+          <p id="change-review-meta" class="cap"></p>
+          <p id="change-review-likeness" class="pp-review-likeness" hidden></p>
+          <div id="change-review-widths" class="seg" role="group" aria-label="Screenshot width" data-i18n-aria-label="study.widths">
+            <button type="button" data-review-width="1440" aria-pressed="true">1440</button>
+            <button type="button" data-review-width="768" aria-pressed="false">768</button>
+            <button type="button" data-review-width="390" aria-pressed="false">390</button>
+          </div>
+          <div id="change-review-shots" class="compare-shots">
+            <figure><figcaption data-i18n="cr.before">Before</figcaption><div class="study-shot compare-shot" tabindex="0" role="region" aria-label="Before" data-i18n-aria-label="cr.before"><img id="change-review-old" alt=""></div></figure>
+            <figure><figcaption data-i18n="cr.after">After</figcaption><div class="study-shot compare-shot" tabindex="0" role="region" aria-label="After" data-i18n-aria-label="cr.after"><img id="change-review-new" alt=""></div></figure>
+          </div>
+          <p id="change-review-noshots" class="form-note" hidden data-i18n="cr.noShots">TwinStudio could not take the screenshots. Open the new page in a preview to look at it.</p>
+          <div id="change-review-godot" class="pp-godot" hidden>
+            <p id="change-review-godot-check" class="pp-godot-check" role="status"></p>
+            <pre id="change-review-godot-errors" class="pp-godot-errors" dir="ltr" tabindex="0" hidden></pre>
+            <ul id="change-review-godot-files" class="pp-godot-files" aria-label="Files of the change" data-i18n-aria-label="godot.files.draft"></ul>
+            <p id="change-review-godot-files-note" class="form-note"></p>
+            <div class="pp-row"><button type="button" id="change-review-godot-play" data-i18n="godot.playDraft">Play the change</button></div>
+            <p class="form-note" id="change-review-godot-note" data-i18n="godot.review.note">A Godot change is checked by running it in Godot, not with screenshots. Play it to try it before you keep it.</p>
+          </div>
+          <div class="pp-row">
+            <button type="button" id="change-keep" class="primary" data-i18n="cr.keep">Keep</button>
+            <button type="button" id="change-discard" data-i18n="cr.discard">Discard</button>
+            <button type="button" id="change-preview" class="ghost" data-i18n="cr.preview">Open new in preview</button>
+          </div>
+          <p class="form-note" id="change-review-note" data-i18n="cr.note">Keep saves the new page as a version and puts it in use. Discard deletes it.</p>
+        </section>
+        <h3 class="pp-sub" id="project-plan-heading"><span data-i18n="pp.plan">Plan</span> <span class="cap" id="project-plan-count"></span></h3>
+        <ul id="project-plan" class="pp-plan" aria-labelledby="project-plan-heading"></ul>
+        <div id="plugin-asks-project" class="plugin-asks" aria-live="polite" hidden></div>
+        <div class="pp-composer-head">
+          <div id="change-modes" class="seg pp-modes" role="group" aria-label="What the AI does" data-i18n-aria-label="pp.mode.label">
+            <button type="button" data-change-mode="change" aria-pressed="true" data-i18n="pp.mode.change">Change it</button>
+            <button type="button" data-change-mode="ask" aria-pressed="false" data-i18n="pp.mode.ask">Just ask</button>
+          </div>
+          <label id="change-ai-row" class="pp-ai" hidden><span data-i18n="pp.composer.ai">AI for this request</span><select id="change-ai" dir="auto"></select></label>
+          <label id="change-model-row" class="pp-ai" hidden><span data-i18n="pp.composer.model">Model</span><select id="change-model" dir="auto"></select></label>
+        </div>
+        <form id="change-form" class="pp-composer" novalidate>
+          <input id="change-input" type="text" disabled maxlength="4000" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="shortcut-list" placeholder="Ask for a change…" data-i18n-placeholder="pp.composer.placeholder" aria-label="Ask for a change" data-i18n-aria-label="pp.composer.label" aria-describedby="change-note" dir="auto">
+          <button type="button" id="shortcut-button" class="pp-sc-button" aria-haspopup="listbox" aria-expanded="false" aria-controls="shortcut-list" title="Shortcuts. You can also type / at the start of the box." data-i18n-title="sc.buttonTitle" data-i18n="sc.button">Shortcuts</button>
+          <button type="button" id="change-send" class="primary" disabled data-i18n="pp.composer.send">Send</button>
+          <button type="button" id="change-cancel" hidden data-i18n="pp.composer.cancel">Cancel</button>
+        </form>
+        <div id="shortcut-list" class="pp-shortcuts" role="listbox" tabindex="-1" aria-label="Shortcuts" data-i18n-aria-label="sc.button" hidden></div>
+        <p class="form-note" id="change-note"></p>
+        <p class="form-note" id="change-plugins-note" hidden></p>
+      </section>
+      <section id="study" class="study" hidden aria-labelledby="study-heading">
+        <div class="study-head">
+          <div class="study-name"><h3 id="study-heading" dir="auto"></h3><p id="study-url" class="study-url" dir="ltr"></p></div>
+          <span id="study-mode-badge" class="study-badge"></span>
+        </div>
+        <label id="study-page-row" class="study-page" hidden><span data-i18n="study.page">Page</span><select id="study-page" dir="auto"></select></label>
+        <div id="study-widths" class="seg" role="group" aria-label="Screenshot width" data-i18n-aria-label="study.widths">
+          <button type="button" data-study-width="1440" aria-pressed="true">1440</button>
+          <button type="button" data-study-width="768" aria-pressed="false">768</button>
+          <button type="button" data-study-width="390" aria-pressed="false">390</button>
+        </div>
+        <div class="study-shot" id="study-shot" tabindex="0" role="region" aria-label="Screenshot. Scroll to see the full page." data-i18n-aria-label="study.shotRegion"><img id="study-image" alt=""></div>
+        <div class="study-palette"><span class="cap" data-i18n="study.topColours">Top colours</span><svg id="study-swatches" class="study-swatches" viewBox="0 0 232 28" role="img" aria-label="No colours found"></svg></div>
+        <dl id="study-facts" class="study-facts"></dl>
+      </section>
+      <section id="compare" class="compare" hidden aria-labelledby="compare-heading">
+        <h3 id="compare-heading" data-i18n="compare.heading">Compare and refine</h3>
+        <div class="controls compare-actions">
+          <button type="button" id="compare-project" data-i18n="compare.run">Compare with original</button>
+          <button type="button" id="refine-project" aria-describedby="refine-note" data-i18n="refine.run">Refine</button>
+        </div>
+        <p id="refine-note" class="form-note"></p>
+        <p id="compare-pages-note" class="form-note" hidden data-i18n="compare.mainPage">Compare and refine use the main page of the study. The other pages guide the first build.</p>
+        <div id="likeness" class="likeness" hidden>
+          <div class="likeness-score"><span id="likeness-value" class="likeness-value"></span><span class="cap" data-i18n="compare.likeness">Likeness</span></div>
+          <meter id="likeness-meter" class="likeness-meter" min="0" max="100" value="0" aria-labelledby="compare-heading"></meter>
+          <p id="likeness-widths" class="cap likeness-widths"></p>
+        </div>
+        <div id="compare-pictures" class="seg" role="group" aria-label="Your pictures" data-i18n-aria-label="compare.pictures" hidden></div>
+        <div id="compare-widths" class="seg" role="group" aria-label="Screenshot width" data-i18n-aria-label="study.widths">
+          <button type="button" data-compare-width="1440" aria-pressed="true">1440</button>
+          <button type="button" data-compare-width="768" aria-pressed="false">768</button>
+          <button type="button" data-compare-width="390" aria-pressed="false">390</button>
+        </div>
+        <div class="compare-shots">
+          <figure><figcaption id="compare-original-label"></figcaption><div class="study-shot compare-shot" id="compare-original-region" tabindex="0" role="region"><img id="compare-original" alt=""></div></figure>
+          <figure><figcaption data-i18n="compare.build">Your build</figcaption><div class="study-shot compare-shot" tabindex="0" role="region" aria-label="Your build" data-i18n-aria-label="compare.build"><img id="compare-build" alt=""><p id="compare-build-empty" class="form-note compare-empty" data-i18n="compare.notYet">Not compared yet</p></div></figure>
+        </div>
+        <div id="compare-findings" hidden>
+          <h4 class="compare-sub" data-i18n="compare.differences">Differences</h4>
+          <ol id="compare-diffs" class="compare-diffs"></ol>
+        </div>
+      </section>
+      <section id="versions-panel" class="compare" hidden aria-labelledby="versions-heading">
+        <h3 id="versions-heading" data-i18n="versions.heading">Versions</h3>
+        <ul id="versions" class="versions"></ul>
+      </section>
+      <div id="ideas" hidden><div id="idea-list"></div></div>
+      <div id="output"></div>
+      <button id="export" type="button" hidden data-i18n="output.exportJson">Export JSON</button>
+      <button id="use-evidence" type="button" hidden data-i18n="output.useFindings">Use findings in a new brief</button>
+      <section id="workbench" class="wb" hidden aria-labelledby="workbench-title">
+        <div class="wb-head">
+          <h2 id="workbench-title" dir="auto"></h2>
+          <button type="button" id="workbench-back" data-i18n="wb.back">Back to findings</button>
+        </div>
+        <div class="wb-status-row">
+          <p id="workbench-status" class="form-note" role="status"></p>
+          <button type="button" id="workbench-cancel" hidden data-i18n="wb.cancel">Stop decompiling</button>
+          <button type="button" id="workbench-continue" hidden data-i18n="wb.continue">Continue decompiling</button>
+        </div>
+        <div class="wb-grid">
+          <div class="wb-list">
+            <label class="wb-filter"><span data-i18n="wb.functions">Functions</span><input id="workbench-filter" type="search" maxlength="200" autocomplete="off" spellcheck="false" dir="ltr" placeholder="Filter by name or address" data-i18n-placeholder="wb.filterPlaceholder"></label>
+            <ul id="workbench-functions" class="wb-functions" aria-label="Functions" data-i18n-aria-label="wb.functions"></ul>
+            <div class="wb-pager">
+              <button type="button" id="workbench-prev" data-i18n="wb.prev">Previous</button>
+              <span id="workbench-count"></span>
+              <button type="button" id="workbench-next" data-i18n="wb.next">Next</button>
+            </div>
+          </div>
+          <div class="wb-main">
+            <div class="wb-tabs" role="tablist" aria-label="Workbench views" data-i18n-aria-label="wb.tabs">
+              <button type="button" role="tab" id="workbench-tab-code" aria-controls="workbench-panel-code" aria-selected="true" data-tab="code" data-i18n="wb.tab.code">Readable code</button>
+              <button type="button" role="tab" id="workbench-tab-strings" aria-controls="workbench-panel-strings" aria-selected="false" tabindex="-1" data-tab="strings" data-i18n="wb.tab.strings">Strings</button>
+              <button type="button" role="tab" id="workbench-tab-imports" aria-controls="workbench-panel-imports" aria-selected="false" tabindex="-1" data-tab="imports" data-i18n="wb.tab.imports">Imports</button>
+              <button type="button" role="tab" id="workbench-tab-hex" aria-controls="workbench-panel-hex" aria-selected="false" tabindex="-1" data-tab="hex" data-i18n="wb.tab.hex">Hex</button>
+              <button type="button" role="tab" id="workbench-tab-graph" aria-controls="workbench-panel-graph" aria-selected="false" tabindex="-1" data-tab="graph" data-i18n="wb.tab.graph">Graph</button>
+            </div>
+            <div id="workbench-job" class="wb-status-row" hidden>
+              <p id="workbench-job-status" class="form-note" role="status"></p>
+              <button type="button" id="workbench-job-stop" hidden data-i18n="wb.jobStop">Stop REA</button>
+            </div>
+            <div id="workbench-panel-code" class="wb-panel" role="tabpanel" aria-labelledby="workbench-tab-code">
+              <div class="wb-fn-head"><strong id="workbench-fn-name" dir="ltr"></strong> <span id="workbench-fn-meta" dir="ltr"></span></div>
+              <p id="workbench-fn-note" class="form-note"></p>
+              <ol id="workbench-code" class="wb-code" dir="ltr" tabindex="0" aria-label="Pseudo-C code" data-i18n-aria-label="wb.codeLabel"></ol>
+            </div>
+            <div id="workbench-panel-strings" class="wb-panel" role="tabpanel" aria-labelledby="workbench-tab-strings" hidden>
+              <p class="form-note" data-i18n="wb.strings.note">Text that Ghidra found in the program, and the functions that use it. REA reads them once, which takes a few minutes; after that they open at once.</p>
+              <button type="button" id="workbench-strings-load" hidden data-i18n="wb.strings.load">Read strings with REA</button>
+              <label class="wb-filter"><span data-i18n="wb.tab.strings">Strings</span><input id="workbench-strings-filter" type="search" maxlength="200" autocomplete="off" spellcheck="false" dir="auto" placeholder="Filter by text or address" data-i18n-placeholder="wb.strings.filter"></label>
+              <ul id="workbench-strings" class="wb-rows" aria-label="Strings" data-i18n-aria-label="wb.tab.strings"></ul>
+              <div class="wb-pager">
+                <button type="button" id="workbench-strings-prev" data-i18n="wb.prev">Previous</button>
+                <span id="workbench-strings-count"></span>
+                <button type="button" id="workbench-strings-next" data-i18n="wb.next">Next</button>
+              </div>
+              <div id="workbench-string" class="wb-detail" aria-live="polite">
+                <small id="workbench-string-meta" dir="ltr"></small>
+                <p id="workbench-string-text" class="wb-text" dir="auto"></p>
+                <p id="workbench-string-note" class="form-note"></p>
+                <ul id="workbench-string-users" class="wb-users"></ul>
+              </div>
+            </div>
+            <div id="workbench-panel-imports" class="wb-panel" role="tabpanel" aria-labelledby="workbench-tab-imports" hidden>
+              <p class="form-note" data-i18n="wb.imports.note">The functions this program takes from Windows libraries (DLLs), read from its import table, and the functions that call them.</p>
+              <button type="button" id="workbench-imports-load" hidden data-i18n="wb.imports.load">Read imports with REA</button>
+              <label class="wb-filter"><span data-i18n="wb.tab.imports">Imports</span><input id="workbench-imports-filter" type="search" maxlength="200" autocomplete="off" spellcheck="false" dir="ltr" placeholder="Filter by library or function" data-i18n-placeholder="wb.imports.filter"></label>
+              <p id="workbench-imports-count" class="form-note"></p>
+              <div id="workbench-imports" class="wb-libs"></div>
+              <div id="workbench-import" class="wb-detail" aria-live="polite">
+                <strong id="workbench-import-name" dir="ltr"></strong>
+                <p id="workbench-import-note" class="form-note"></p>
+                <ul id="workbench-import-users" class="wb-users"></ul>
+              </div>
+            </div>
+            <div id="workbench-panel-hex" class="wb-panel" role="tabpanel" aria-labelledby="workbench-tab-hex" hidden>
+              <p class="form-note" data-i18n="wb.hex.note">The bytes of the selected function as stored in the program file, 4 KB a page. The first time, REA finds where the function starts in the file.</p>
+              <p id="workbench-hex-note" class="form-note"></p>
+              <button type="button" id="workbench-hex-load" hidden data-i18n="wb.hex.load">Find its bytes with REA</button>
+              <div id="workbench-hex" class="wb-hex" dir="ltr" tabindex="0" role="table" aria-label="Hex and ASCII of the function's bytes" data-i18n-aria-label="wb.hex.label"></div>
+              <div class="wb-pager" dir="ltr">
+                <button type="button" id="workbench-hex-prev" data-i18n="wb.prev">Previous</button>
+                <span id="workbench-hex-count" dir="auto"></span>
+                <button type="button" id="workbench-hex-next" data-i18n="wb.next">Next</button>
+              </div>
+            </div>
+            <div id="workbench-panel-graph" class="wb-panel" role="tabpanel" aria-labelledby="workbench-tab-graph" hidden>
+              <p class="form-note" data-i18n="wb.graph.note">Who calls the selected function, and what it calls. Choose a box to go to that function.</p>
+              <div class="wb-status-row">
+                <p id="workbench-graph-note" class="form-note"></p>
+                <button type="button" id="workbench-graph-exact" hidden data-i18n="wb.graph.exact">Check with REA</button>
+              </div>
+              <div id="workbench-graph" class="wb-graph"></div>
+              <div id="workbench-graph-text" class="wb-graph-text">
+                <section aria-labelledby="workbench-graph-callers-title"><h4 id="workbench-graph-callers-title" data-i18n="wb.graph.callers">Callers</h4><ul id="workbench-graph-callers" class="wb-users"></ul></section>
+                <section aria-labelledby="workbench-graph-callees-title"><h4 id="workbench-graph-callees-title" data-i18n="wb.graph.callees">Callees</h4><ul id="workbench-graph-callees" class="wb-users"></ul></section>
+              </div>
+            </div>
+            <section class="wb-ask" aria-labelledby="workbench-ask-title">
+              <h3 id="workbench-ask-title" class="compare-sub" data-i18n="wb.ask">Ask the AI</h3>
+              <p class="form-note" data-i18n="wb.askNote">Only a local or home-network AI is asked. The code stays on your PC or your home network.</p>
+              <form id="workbench-ask-form" class="wb-ask-form" novalidate>
+                <select id="workbench-ai" dir="auto" aria-label="AI to ask" data-i18n-aria-label="wb.askAi"></select>
+                <input id="workbench-question" type="text" maxlength="2000" autocomplete="off" dir="auto" placeholder="What does this function do?" data-i18n-placeholder="wb.askPlaceholder" aria-label="Your question about this function" data-i18n-aria-label="wb.askLabel">
+                <button type="submit" id="workbench-ask-send" class="primary" data-i18n="wb.askSend">Ask</button>
+              </form>
+              <label id="workbench-ask-selected-row" class="check-row" hidden><input type="checkbox" id="workbench-ask-selected"> <span data-i18n="wb.askSelected">Also send the selected string or import</span></label>
+              <p id="workbench-ask-selected-note" class="form-note" dir="auto" hidden></p>
+              <p id="workbench-plugins-note" class="form-note" hidden></p>
+              <div id="plugin-asks-workbench" class="plugin-asks" aria-live="polite" hidden></div>
+              <p id="workbench-ask-status" class="form-note" role="status"></p>
+              <div id="workbench-answer" class="wb-answer" hidden>
+                <small id="workbench-answer-from"></small>
+                <p id="workbench-answer-text" dir="auto"></p>
+                <div id="workbench-answer-tools" class="pp-tools"></div>
+                <div id="workbench-cites" class="wb-cites"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+      </div>
+      <section id="project-card" class="pp-card" hidden aria-label="Project details" data-i18n-aria-label="pp.card">
+        <div class="pp-thumb" id="project-thumb"><img id="project-thumb-image" alt="" hidden><div class="pp-mini" id="project-thumb-art" aria-hidden="true"><i></i><b></b><em></em><u></u></div></div>
+        <dl class="pp-meta">
+          <div><dt data-i18n="pp.builtFrom">Built from</dt><dd id="project-from" dir="auto"></dd></div>
+          <div><dt data-i18n="pp.builtWith">Built with</dt><dd><span id="project-with" dir="auto"></span> <span class="pp-tag" id="project-local-tag" hidden data-i18n="topbar.localOnly">Local only</span></dd></div>
+          <div id="project-mode-row"><dt data-i18n="pp.mode">Mode</dt><dd id="project-mode"></dd></div>
+        </dl>
+        <div id="project-approvals-area">
+          <h3 class="pp-sub" id="project-approvals-heading" data-i18n="pp.approvals">Approvals</h3>
+          <div class="pp-approvals" role="group" aria-labelledby="project-approvals-heading">
+            <p id="project-approval" class="pp-approval" hidden><span id="project-approval-text" dir="auto"></span><button type="button" id="project-approval-revoke" class="ghost" data-i18n="safety.takeBack">Take back</button></p>
+            <ul id="project-plugin-approvals" class="pp-plugin-approvals"></ul>
+            <label class="pp-pick"><span data-i18n="safety.questions">Builder’s questions</span><select id="project-questions"><option value="default"></option><option value="ask" data-i18n="safety.questions.ask">Check with me</option><option value="decide" data-i18n="safety.questions.decide">Go ahead</option></select></label>
+            <label class="pp-pick"><span data-i18n="safety.auto">Auto mode</span><select id="project-auto"><option value="default"></option><option value="on" data-i18n="safety.on">On</option><option value="off" data-i18n="safety.off">Off</option></select></label>
+          </div>
+        </div>
+        <div id="project-game-files" class="pp-game-files" hidden>
+          <h3 class="pp-sub" id="project-game-files-heading" data-i18n="gamefiles.title">Game files</h3>
+          <p class="form-note" id="project-game-files-note" data-i18n="gamefiles.note">Your own pictures, sounds, 3D models and fonts. TwinStudio checks each one, and the AI can use them the next time it builds or changes the game.</p>
+          <ul id="project-game-files-list" class="pp-plugin-approvals" aria-labelledby="project-game-files-heading"></ul>
+          <button type="button" id="project-game-files-add" data-i18n="gamefiles.add">Add files</button>
+          <section id="asset-wishlist" class="pp-wishlist" hidden aria-labelledby="asset-wishlist-title">
+            <h4 id="asset-wishlist-title" data-i18n="assets.wish.title">The AI suggests these</h4>
+            <p class="form-note" data-i18n="assets.wish.note">Nothing is bought unless you tick it and press Make. Prices are estimates; your fal.ai account pays.</p>
+            <ul id="asset-wishlist-items"></ul>
+            <div class="pp-tools"><button type="button" id="asset-wishlist-make" class="primary"></button><button type="button" id="asset-wishlist-dismiss" class="ghost" data-i18n="assets.wish.dismiss">No thanks</button></div>
+          </section>
+          <details id="asset-make" class="pp-asset-make">
+            <summary data-i18n="assets.make.title">Make with AI</summary>
+            <p class="form-note" id="asset-make-note" data-i18n="assets.make.note">Made with fal.ai and paid from your fal.ai account. Your description is sent to fal.ai.</p>
+            <p class="form-note" id="asset-make-nokey" data-i18n="assets.make.noKey" hidden>Add your fal.ai key in Settings → Builds → Game assets to make pictures and 3D models.</p>
+            <label class="pp-pick"><span data-i18n="assets.make.kind">What to make</span><select id="asset-kind"><option value="picture" data-i18n="gamefiles.kind.picture">Picture</option><option value="model" data-i18n="gamefiles.kind.model">3D model</option></select></label>
+            <label class="pp-pick"><span data-i18n="assets.make.describe">Describe it</span><textarea id="asset-description" rows="3" maxlength="600" dir="auto"></textarea></label>
+            <label class="pp-pick" id="asset-from-row" hidden><span data-i18n="assets.make.from">Start from</span><select id="asset-from"><option value="" data-i18n="assets.make.fromText">A new picture of the description</option></select></label>
+            <label class="pp-check" id="asset-textured-row" hidden><input type="checkbox" id="asset-textured" checked> <span data-i18n="assets.make.textured">With colours and surfaces</span></label>
+            <button type="button" id="asset-make-button" class="primary"></button>
+          </details>
+          <p class="pp-asset-budget"><span id="asset-budget-text"></span> <button type="button" id="asset-budget-change" class="ghost" data-i18n="assets.budget.change">Change budget</button></p>
+          <form id="asset-budget-form" class="pp-asset-budget" hidden><label><span data-i18n="assets.budget.label">Budget for this game (US$)</span> <input type="number" id="asset-budget-input" class="number-input" min="0" max="1000" step="0.5"></label> <button type="submit" data-i18n="assets.budget.save">Save</button></form>
+          <p id="asset-status" class="form-note" role="status"></p>
+        </div>
+        <h3 class="pp-sub" id="project-rail-heading" data-i18n="pp.progress">Progress</h3>
+        <ol id="project-rail" class="pp-rail" aria-labelledby="project-rail-heading"></ol>
+        <dl class="pp-stats">
+          <div><dt data-i18n="pp.stat.time">Time spent</dt><dd id="stat-time"></dd></div>
+          <div><dt data-i18n="pp.stat.tokens">Tokens</dt><dd id="stat-tokens"></dd></div>
+          <div><dt data-i18n="pp.stat.cost">AI cost</dt><dd id="stat-cost"></dd></div>
+          <div><dt data-i18n="compare.likeness">Likeness</dt><dd id="stat-likeness"></dd></div>
+        </dl>
+        <div class="pp-actions" id="project-actions" hidden>
+          <button id="preview-project" type="button" class="primary" data-i18n="project.preview">Open preview</button>
+          <button id="open-folder" type="button" data-i18n="project.openFolder">Open folder</button>
+          <button id="pin-project" type="button" aria-pressed="false"></button>
+          <button id="export-project" type="button" data-i18n="project.export">Export HTML</button>
+          <button id="rename-project" type="button" data-i18n="project.rename">Rename</button>
+          <button id="duplicate-project" type="button" data-i18n="project.duplicate">Duplicate</button>
+          <button id="delete-project" type="button" class="danger" data-i18n="project.delete">Delete project</button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+<dialog id="settings" aria-labelledby="settings-title">
+  <div class="settings-heading"><h2 id="settings-title" data-i18n="settings.title">Settings</h2><button id="close-settings" type="button" data-i18n="settings.done">Done</button></div>
+  <div class="settings-layout">
+  <nav class="settings-nav" aria-label="Settings sections" data-i18n-aria-label="settings.sections">
+    <button type="button" data-settings-section="general" aria-controls="general" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg><span data-i18n="settings.general">General</span></button>
+    <button type="button" data-settings-section="ai-builders" aria-controls="ai-builders" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/><path d="m19 16 .7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg><span data-i18n="settings.ai">AI Builders</span></button>
+    <button type="button" data-settings-section="settings-engines" aria-controls="settings-engines" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><span data-i18n="settings.engines">Engines</span></button>
+    <button type="button" data-settings-section="settings-plugins" aria-controls="settings-plugins" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z"/><path d="M15 11h4v8h-4"/></svg><span data-i18n="settings.plugins">Plugins</span></button>
+    <button type="button" data-settings-section="settings-privacy" aria-controls="settings-privacy" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="settings.privacy">Privacy</span></button>
+    <button type="button" data-settings-section="settings-builds" aria-controls="settings-builds" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></svg><span data-i18n="settings.builds">Builds</span></button>
+    <button type="button" data-settings-section="settings-safety" aria-controls="settings-safety" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/><path d="M12 8v5M12 16.500v.5"/></svg><span data-i18n="settings.safety">Safety</span></button>
+  </nav>
+  <section id="general" class="settings-section" aria-labelledby="appearance-title">
+    <div class="set-group">
+      <h3 id="appearance-title" data-i18n="settings.appearance">Appearance</h3>
+      <fieldset id="theme"><legend data-i18n="settings.theme">Theme</legend>
+        <div class="theme-options">
+          <label class="theme-option"><span class="theme-preview preview-system" aria-hidden="true"></span><span><input type="radio" name="theme" value="system"> <span data-i18n="theme.system">System</span></span></label>
+          <label class="theme-option"><span class="theme-preview preview-light" aria-hidden="true"></span><span><input type="radio" name="theme" value="light"> <span data-i18n="theme.light">Light</span></span></label>
+          <label class="theme-option"><span class="theme-preview preview-dark" aria-hidden="true"></span><span><input type="radio" name="theme" value="dark"> <span data-i18n="theme.dark">Dark</span></span></label>
+        </div>
+      </fieldset>
+      <fieldset id="accent"><legend data-i18n="settings.buttonColour">Button colour</legend>
+        <div class="accent-options">
+          <label><input type="radio" name="accent" value="default" checked><span data-i18n="accent.default">Match the section</span></label>
+          <label><input type="radio" name="accent" value="cyan"><span data-i18n="accent.cyan">Cyan</span></label>
+          <label><input type="radio" name="accent" value="blue"><span data-i18n="accent.blue">Blue</span></label>
+          <label><input type="radio" name="accent" value="violet"><span data-i18n="accent.violet">Violet</span></label>
+        </div>
+      </fieldset>
+    </div>
+    <div class="set-group">
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="ui.setting">Interface</strong><p class="form-note" data-i18n="ui.setting.note">Simple keeps TwinStudio as it is. Advanced adds step details, the full log and the Inspect workbench.</p></div>
+        <div class="set-actions"><select id="ui-mode-setting" aria-label="Interface" data-i18n-aria-label="ui.setting">
+          <option value="simple" data-i18n="ui.simple">Simple</option>
+          <option value="advanced" data-i18n="ui.advanced">Advanced</option>
+        </select></div>
+      </div>
+    </div>
+    <div class="set-group" id="update-setting-group">
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="update.setting">Updates</strong><p class="form-note" data-i18n="update.setting.note">TwinStudio can ask GitHub whether a newer version is out. GitHub sees your internet address. Nothing is downloaded until you choose Download.</p></div>
+        <div class="set-actions"><select id="update-setting" aria-label="Updates" data-i18n-aria-label="update.setting">
+          <option value="on" data-i18n="update.setting.on">Check when TwinStudio starts</option>
+          <option value="off" data-i18n="update.setting.off">Don’t check</option>
+        </select><button type="button" id="update-check-now" data-i18n="update.checkNow">Check now</button></div>
+      </div>
+      <p class="form-note" id="update-status" role="status"></p>
+    </div>
+    <div class="set-group">
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="settings.language">Language</strong><p class="form-note" data-i18n="settings.language.note">Changes the language of TwinStudio right away. System follows your Windows display language.</p></div>
+        <div class="set-actions"><select id="studio-language" aria-label="Language" data-i18n-aria-label="settings.language">
+          <option value="system" data-i18n="language.system">System</option>
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar" dir="rtl">العربية</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="ka" lang="ka">ქართული</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="it" lang="it">Italiano</option>
+          <option value="ja" lang="ja">日本語</option>
+          <option value="zh-CN" lang="zh-CN">简体中文</option>
+          <option value="zh-TW" lang="zh-TW">繁體中文</option>
+          <option value="ru" lang="ru">Русский</option>
+          <option value="ko" lang="ko">한국어</option>
+          <option value="cs" lang="cs">Čeština</option>
+          <option value="es" lang="es">Español</option>
+          <option value="vi" lang="vi">Tiếng Việt</option>
+          <option value="pt" lang="pt">Português</option>
+          <option value="tr" lang="tr">Türkçe</option>
+          <option value="th" lang="th">ไทย</option>
+          <option value="et" lang="et">Eesti</option>
+        </select></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <div class="set-row">
+        <div class="set-text"><strong id="tour-setting-label" data-i18n="tour.setting">Welcome tour</strong><p class="form-note" id="tour-setting-note" data-i18n="tour.setting.note">Four short cards about how TwinStudio works.</p></div>
+        <div class="set-actions"><button type="button" id="tour-again" aria-describedby="tour-setting-note" data-i18n="tour.again">Show the tour again</button></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <h3 data-i18n="settings.folders">Project folders</h3>
+        <div class="set-row folder-row" data-project-folder="newProjectsFolder">
+          <div class="set-text"><strong data-i18n="folders.new">Save new projects in</strong><p class="form-note" data-i18n="folders.new.note">Stores new briefs and generated previews in the selected folder.</p><p class="folder-path" data-folder-path dir="auto"></p></div>
+          <div class="set-actions"><button type="button" data-i18n="common.chooseFolder">Choose folder</button><button type="button" data-clear-folder data-i18n="folders.useDefault">Use default</button></div>
+        </div>
+        <div class="set-row folder-row" data-project-folder="listProjectsFolder">
+          <div class="set-text"><strong data-i18n="folders.list">List projects from</strong><p class="form-note" data-i18n="folders.list.note">Shows TwinStudio briefs saved in the selected folder.</p><p class="folder-path" data-folder-path dir="auto"></p></div>
+          <div class="set-actions"><button type="button" data-i18n="common.chooseFolder">Choose folder</button><button type="button" data-clear-folder data-i18n="folders.useDefault">Use default</button></div>
+        </div>
+        <div class="set-row folder-row" data-project-folder="pickerFolder">
+          <div class="set-text"><strong data-i18n="folders.picker">Start file and folder pickers in</strong><p class="form-note" data-i18n="folders.picker.note">Sets where the picker opens when you continue a project or inspect a file or folder.</p><p class="folder-path" data-folder-path dir="auto"></p></div>
+          <div class="set-actions"><button type="button" data-i18n="common.chooseFolder">Choose folder</button><button type="button" data-clear-folder data-i18n="folders.useDefault">Use default</button></div>
+        </div>
+    </div>
+    <p class="form-note" id="general-settings-status" role="status"></p>
+  </section>
+  <section id="ai-builders" class="settings-section" aria-labelledby="ai-list-title" hidden>
+  <div class="set-group">
+    <h3 id="ai-list-title" data-i18n="ai.list.title">Your AIs</h3>
+    <p class="form-note" data-i18n="ai.list.note">Default is the builder new projects start with. Refines is the AI that Refine uses instead of the project's own builder. A turned-off AI keeps its settings and key but cannot be used.</p>
+    <ul id="ai-list" class="ai-list" aria-labelledby="ai-list-title"></ul>
+    <p class="form-note" id="ai-list-status" role="status"></p>
+  </div>
+  <div class="set-group" id="ai-add">
+    <h3 id="ai-add-title" data-i18n="ai.add.title">Add an AI</h3>
+    <div id="ai-add-kind" class="seg" role="group" aria-labelledby="ai-add-title">
+      <button type="button" data-ai-kind="local" aria-pressed="true" data-i18n="ai.kind.local">On this computer</button>
+      <button type="button" data-ai-kind="network" aria-pressed="false" data-i18n="ai.kind.network">On my home network</button>
+      <button type="button" data-ai-kind="cloud" aria-pressed="false" data-i18n="ai.kind.cloud">Cloud provider</button>
+    </div>
+    <form id="builder-settings">
+      <div hidden><select name="id" id="local-builder-picker" aria-label="Saved local builder" data-i18n-aria-label="ai.local.saved"><option value="" data-i18n="ai.local.add">Add a builder</option></select></div>
+      <input type="hidden" name="kind" value="local">
+      <p class="form-note ai-editing" id="builder-editing" dir="auto" hidden></p>
+      <p class="form-note" data-ai-part="local" data-i18n="ai.local.note">Use the server address from your local model runner. It must support the OpenAI API format.</p>
+      <p class="form-note" data-ai-part="network" hidden data-i18n="ai.network.note">For Ollama, LM Studio or another OpenAI-compatible server on a computer in your home. Use its private address (10.x, 172.16–31.x, 192.168.x) or its .local name. Home-network AIs count as local for Local only: nothing goes to the internet. If the address starts with http://, the brief travels unencrypted over your home network, and TwinStudio asks once before the first build.</p>
+      <label data-ai-part="network" hidden><span data-i18n="ai.network.name">Name</span><input name="name" maxlength="60" dir="auto"></label>
+      <div class="set-pair">
+        <label><span data-ai-part="local" data-i18n="ai.local.url">Local server address</span><span data-ai-part="network" hidden data-i18n="ai.network.url">Server address on your network</span><input name="url" type="url" maxlength="500" placeholder="http://127.0.0.1:8080/v1" required dir="ltr"></label>
+        <label><span data-ai-part="local" data-i18n="ai.local.model">Model name</span><span data-ai-part="network" hidden data-i18n="ai.network.model">Model name (optional)</span><input name="model" maxlength="200" required dir="ltr"></label>
+      </div>
+      <label data-ai-part="network" hidden><span data-i18n="ai.network.key">Key (optional)</span><input name="key" type="password" maxlength="500" autocomplete="off" dir="ltr"></label>
+      <label><span data-i18n="ai.context.label">Context size (tokens)</span><input name="contextTokens" type="number" min="1024" max="1048576" step="1" inputmode="numeric" placeholder="Automatic" data-i18n-placeholder="ai.context.placeholder" aria-describedby="context-note" dir="ltr"></label>
+      <p class="form-note" id="context-note" data-i18n="ai.context.note">How much text the model can read at once. Leave it empty and TwinStudio asks the server, or assumes 8,192 if the server does not say. Requests are shortened to fit.</p>
+      <div class="settings-actions"><button type="button" id="forget-network-key" hidden data-i18n="ai.cloud.forget">Forget key</button><button type="button" id="remove-builder" hidden data-i18n="common.remove">Remove</button><button type="button" id="test-builder" data-i18n="ai.local.test">Test connection</button><button type="submit" class="primary" data-i18n="ai.local.save">Save builder</button></div>
+      <p class="form-note" id="builder-settings-status" role="status"></p>
+    </form>
+    <div id="cloud-builders-panel" hidden>
+    <form id="cloud-builder-settings">
+      <div class="set-pair">
+        <label><span data-i18n="ai.cloud.provider">Provider</span><select name="id">
+          <option value="cloud-openai">OpenAI</option>
+          <option value="cloud-anthropic">Anthropic</option>
+          <option value="cloud-gemini">Gemini</option>
+          <option value="cloud-nvidia">NVIDIA</option>
+          <option value="cloud-openrouter">OpenRouter</option>
+        </select></label>
+        <label><span data-i18n="ai.cloud.key">API key</span><input name="key" type="password" maxlength="500" autocomplete="off" placeholder="Leave blank to reuse your saved key" data-i18n-placeholder="ai.cloud.key.placeholder" dir="ltr"></label>
+      </div>
+      <div class="set-pair set-pair-end">
+        <label><span data-i18n="ai.cloud.model">Model</span><select name="model" required dir="auto"><option value="" data-i18n="ai.cloud.modelEmpty">Load models to choose one</option></select></label>
+        <button id="load-cloud-models" type="button" data-i18n="ai.cloud.load">Load models</button>
+      </div>
+      <div class="set-pair">
+        <label><span data-i18n="ai.cloud.priceIn">Price per million input tokens (US$)</span><input name="priceIn" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="Optional" data-i18n-placeholder="ai.cloud.price.placeholder" aria-describedby="cloud-price-note" dir="ltr"></label>
+        <label><span data-i18n="ai.cloud.priceOut">Price per million output tokens (US$)</span><input name="priceOut" type="number" min="0" max="10000" step="any" inputmode="decimal" placeholder="Optional" data-i18n-placeholder="ai.cloud.price.placeholder" aria-describedby="cloud-price-note" dir="ltr"></label>
+      </div>
+      <p class="form-note" id="cloud-price-note" data-i18n="ai.cloud.price.note">Optional. Used only to show the AI cost on project pages. TwinStudio never looks prices up; copy them from your provider's price list.</p>
+      <p class="form-note" data-i18n="ai.cloud.note">Model lists use your saved key. Cloud builds ask before sending your brief, and API charges may apply.</p>
+      <div class="settings-actions"><button type="button" id="forget-cloud-builder" hidden data-i18n="ai.cloud.forget">Forget key</button><button type="submit" class="primary" data-i18n="ai.cloud.save">Save cloud builder</button></div>
+      <p class="form-note" id="cloud-builder-status" role="status"></p>
+    </form>
+    </div>
+    <p id="cloud-blocked-note" class="form-note set-notice" hidden data-i18n="ai.cloud.blocked">Local only is on. Change it in Privacy to use cloud builders.</p>
+  </div>
+  <div class="set-group">
+    <div class="set-row">
+      <div class="set-text"><strong id="detect-title" data-i18n="ai.detect.title">Find AIs on this computer</strong><p class="form-note" data-i18n="ai.detect.note">Detect asks the usual local ports for a model list and looks for coding-agent tools. It sends no prompts and adds nothing by itself.</p></div>
+      <div class="set-actions"><button type="button" id="detect-ai" data-i18n="ai.detect.run">Detect</button></div>
+    </div>
+    <ul id="detect-results" class="ai-list" aria-labelledby="detect-title" hidden></ul>
+    <p class="form-note" id="detect-status" role="status"></p>
+  </div>
+  <div class="set-group" id="agents-group">
+    <div class="set-row">
+      <div class="set-text"><strong id="agents-title" data-i18n="agents.title">Coding agents</strong><p class="form-note" data-i18n="agents.note">A coding agent is a program on this PC that builds a project as a folder of files and changes it on request. It may read and write files only in the project's work folder; it may not run commands, use the web or MCP servers. TwinStudio looks for OpenCode, Claude Code, Codex CLI, Aider, Gemini CLI, Qwen Code, Goose and Cursor agent, and runs only --version, --help and the model list to find them.</p></div>
+      <div class="set-actions"><button type="button" id="agents-detect" data-i18n="agents.detect">Detect again</button></div>
+    </div>
+    <ul id="agents-list" class="ai-list" aria-labelledby="agents-title"></ul>
+    <p class="form-note" id="agents-status" role="status"></p>
+  </div>
+  </section>
+  <section id="settings-engines" class="settings-section" aria-labelledby="engines-rea-title" hidden>
+    <p class="form-note settings-intro" id="engines-intro" data-i18n="engines.intro">Engines are the outside systems TwinStudio works with. Reverse-engineering engines look inside software: Ghidra turns a program back into readable code, JADX and Apktool open Android apps, and Frida and GDB watch programs while they run. Game engines build and run the games a coding agent makes: Godot 4, Rust, Unreal Engine 5 and Unity 6. None of them is part of TwinStudio: it finds them on this PC, and can download some of them.</p>
+    <div class="set-group">
+      <h3 id="engines-rea-title" data-i18n="engines.rea.title">REA</h3>
+      <p class="form-note" data-i18n="engines.rea.note">Inspect software uses REA to identify programs. TwinStudio looks for it in the usual places, or in a folder you choose. Check asks REA which analysis engines are ready.</p>
+      <ul id="engines-rea" class="ai-list" aria-labelledby="engines-rea-title"></ul>
+      <p class="form-note" id="engines-rea-status" role="status"></p>
+    </div>
+    <div class="set-group">
+      <h3 id="engines-tools-title" data-i18n="engines.tools.title">Analysis tools</h3>
+      <p class="form-note" data-i18n="engines.tools.note">Tools REA can use. TwinStudio looks in the folder you chose, then on PATH, then where REA found them, then in the usual folders. Found tools are never run; only Java is asked for its version. Download gets the latest official Windows build from GitHub after you confirm, checks its SHA-256 checksum and unpacks it into the engines folder.</p>
+      <ul id="engines-tools" class="ai-list" aria-labelledby="engines-tools-title"></ul>
+      <p class="form-note" id="engines-tools-status" role="status"></p>
+    </div>
+    <div class="set-group">
+      <h3 id="engines-games-title" data-i18n="engines.games.title">Game engines</h3>
+      <p class="form-note" data-i18n="engines.games.note">A Game a coding agent builds uses the engine you pick in its brief: Godot, Rust, Unreal Engine or Unity. Each engine below says what it needs on this PC.</p>
+      <p class="form-note" data-i18n="godot.engines.note">Godot games are checked and played with the Godot found here. Download gets the official Windows build from GitHub after you confirm and checks its SHA-256 checksum.</p>
+      <ul id="engines-games" class="ai-list" aria-labelledby="engines-games-title"></ul>
+      <p class="form-note" id="engines-games-status" role="status"></p>
+    </div>
+    <div class="set-group">
+      <div class="set-row">
+        <div class="set-text"><strong id="engines-folder-title" data-i18n="engines.folder.title">Engines folder</strong><p class="form-note" data-i18n="engines.folder.note">Where downloaded tools are kept.</p><p class="folder-path" id="engines-folder-path" dir="auto"></p><output id="engines-folder-size" class="set-value" aria-labelledby="engines-folder-title"></output></div>
+        <div class="set-actions"><button type="button" id="engines-folder-choose" data-i18n="common.chooseFolder">Choose folder</button><button type="button" id="engines-folder-default" data-i18n="folders.useDefault">Use default</button></div>
+      </div>
+    </div>
+    <p class="form-note" id="engines-settings-status" role="status"></p>
+  </section>
+  <section id="settings-plugins" class="settings-section" aria-labelledby="plugins-title" hidden>
+    <p class="form-note settings-intro" data-i18n="plugins.intro">Plugins are MCP servers that give an AI extra tools: a program on this PC, or a server already running at an address. Only a local or home-network AI may use them, in the workbench's Ask the AI and in Ask for a change, and TwinStudio asks you before every tool call.</p>
+    <div class="set-group">
+      <h3 id="plugins-title" data-i18n="plugins.title">Your plugins</h3>
+      <ul id="plugins-list" class="ai-list" aria-labelledby="plugins-title"></ul>
+      <p class="form-note" id="plugins-empty" data-i18n="plugins.none">No plugins yet. Add one by command or by address, or import the ones set up for Claude Code and Codex.</p>
+      <div class="settings-actions"><button type="button" id="plugins-add-command" data-i18n="plugins.addCommand">Add by command</button><button type="button" id="plugins-add-address" data-i18n="plugins.addAddress">Add by address</button><button type="button" id="plugins-import" data-i18n="plugins.import">Import</button></div>
+      <p class="form-note" id="plugins-status" role="status"></p>
+    </div>
+    <div class="set-group" id="plugins-form-group" hidden>
+      <h3 id="plugins-form-title"></h3>
+      <form id="plugin-form" novalidate>
+        <label><span data-i18n="plugins.form.name">Name</span><input name="name" maxlength="40" required dir="auto"></label>
+        <div class="plugin-part" data-plugin-part="command">
+          <label><span data-i18n="plugins.form.command">Program</span><input name="command" maxlength="1000" dir="ltr" aria-describedby="plugin-command-note"></label>
+          <p class="form-note" id="plugin-command-note" data-i18n="plugins.form.commandNote">A full path, or a program name on the PATH such as npx or uvx. TwinStudio asks you before it first runs it, and again when it changes.</p>
+          <label><span data-i18n="plugins.form.args">Arguments, one per line</span><textarea name="args" rows="3" dir="ltr" spellcheck="false"></textarea></label>
+          <label><span data-i18n="plugins.form.cwd">Working folder (optional)</span><input name="cwd" maxlength="1000" dir="ltr"></label>
+          <label><span data-i18n="plugins.form.env">Environment, one NAME=value per line (optional)</span><textarea name="env" rows="2" dir="ltr" spellcheck="false"></textarea></label>
+        </div>
+        <div class="plugin-part" data-plugin-part="address" hidden>
+          <label><span data-i18n="plugins.form.url">Address</span><input name="url" type="url" maxlength="2048" placeholder="http://127.0.0.1:3000/mcp" dir="ltr" aria-describedby="plugin-url-note"></label>
+          <p class="form-note" id="plugin-url-note" data-i18n="plugins.form.urlNote">An MCP server that is already running and speaks Streamable HTTP. The older SSE transport is not supported.</p>
+          <label><span data-i18n="plugins.form.headers">Headers, one Name: value per line (optional)</span><textarea name="headers" rows="2" dir="ltr" spellcheck="false"></textarea></label>
+        </div>
+        <p class="form-note" data-i18n="plugins.form.secretNote">Values whose names contain KEY, TOKEN, SECRET, PASSWORD, AUTH or COOKIE are stored encrypted and never shown again. To keep a saved one, leave its line with nothing after the = or the colon.</p>
+        <div class="settings-actions"><button type="button" id="plugin-form-cancel" data-i18n="plugins.cancel">Cancel</button><button type="submit" class="primary" data-i18n="plugins.form.save">Save plugin</button></div>
+        <p class="form-note" id="plugin-form-status" role="status"></p>
+      </form>
+    </div>
+    <div class="set-group" id="plugins-import-group" hidden>
+      <h3 id="plugins-import-title" data-i18n="plugins.import.title">Import from this PC</h3>
+      <p class="form-note" data-i18n="plugins.import.note">TwinStudio reads the MCP servers set up for Claude Code (.claude.json) and Codex (config.toml) and never changes those files. Tick the ones to add; they are added turned off. Anything that looks like a key, token or password is left out.</p>
+      <ul id="plugins-import-list" class="ai-list" aria-labelledby="plugins-import-title"></ul>
+      <div class="settings-actions"><button type="button" id="plugins-import-cancel" data-i18n="plugins.cancel">Cancel</button><button type="button" id="plugins-import-add" class="primary" data-i18n="plugins.import.add">Add selected</button></div>
+      <p class="form-note" id="plugins-import-status" role="status"></p>
+    </div>
+    <div class="set-group">
+      <h3 data-i18n="pp.approvals">Approvals</h3>
+      <div class="set-row">
+        <div class="set-text"><strong id="plugins-approved-label" data-i18n="plugins.ask.always">Always allow this plugin in this project</strong><p class="form-note" data-i18n="plugins.approvals.note">Every tool call asks first, also with Auto mode on. Always allow this plugin in this project stops the question for that plugin in that project only.</p><output id="plugins-approved-count" class="set-value" aria-labelledby="plugins-approved-label"></output></div>
+        <div class="set-actions"><button type="button" id="plugins-revoke-all" data-i18n="safety.cloud.revokeAll">Take all back</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="settings-privacy" class="settings-section" aria-labelledby="privacy-title" hidden>
+    <div class="set-group">
+      <h3 id="privacy-title" data-i18n="settings.privacy">Privacy</h3>
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="privacy.localOnly">Local only for AI</strong><p class="form-note" data-i18n="privacy.localOnly.note">Blocks cloud builds and cloud model-list requests. Local builders and starter projects remain available.</p></div>
+        <div class="set-actions"><input id="local-only" type="checkbox" aria-label="Local only for AI" data-i18n-aria-label="privacy.localOnly"></div>
+      </div>
+    </div>
+    <p id="privacy-settings-status" class="form-note" role="status"></p>
+  </section>
+  <section id="settings-builds" class="settings-section" aria-labelledby="builds-title" hidden>
+    <div class="set-group">
+      <h3 id="builds-title" data-i18n="settings.builds">Builds</h3>
+      <div class="set-row">
+        <div class="set-text"><strong id="likeness-goal-label" data-i18n="builds.goal">Likeness goal</strong><p class="form-note" id="likeness-goal-note" data-i18n="builds.goal.note">Refining stops as soon as a version is this much like the original.</p></div>
+        <div class="set-actions set-range"><input type="range" id="likeness-goal" min="50" max="95" step="1" value="85" aria-labelledby="likeness-goal-label" aria-describedby="likeness-goal-note"><output id="likeness-goal-value" class="range-value" for="likeness-goal">85</output></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="refine-rounds-label" data-i18n="builds.rounds">Refinement rounds</strong><p class="form-note" id="refine-rounds-note" data-i18n="builds.rounds.note">The most rounds one Refine asks the builder for. It also stops after two rounds without improvement.</p></div>
+        <div class="set-actions"><select id="refine-rounds" class="rounds-select" aria-labelledby="refine-rounds-label" aria-describedby="refine-rounds-note"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option></select></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="extra-pages-label" data-i18n="builds.pages">Extra website pages</strong><p class="form-note" id="extra-pages-note" data-i18n="builds.pages.note">A website study also visits up to this many other pages of the same site, picked from its links, under the same rules. Compare and refine use the main page for now.</p></div>
+        <div class="set-actions"><input type="number" id="extra-pages" class="number-input" min="0" max="6" step="1" value="0" inputmode="numeric" aria-labelledby="extra-pages-label" aria-describedby="extra-pages-note"></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="match-pictures-label" data-i18n="builds.pictures">Match my pictures</strong><p class="form-note" id="match-pictures-note" data-i18n="builds.pictures.note">For an app or game with attached pictures, Refine keeps improving the build until it looks like your pictures. When off, Compare only reports how alike they are.</p></div>
+        <div class="set-actions"><input type="checkbox" id="match-pictures" aria-labelledby="match-pictures-label" aria-describedby="match-pictures-note"></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="parallel-builds-label" data-i18n="builds.parallel">Builds at once</strong><p class="form-note" id="parallel-builds-note" data-i18n="builds.parallel.note">How many model builds and refinements run at the same time; the others wait their turn. A local model server answers one request at a time, so a higher number mainly helps cloud builders.</p></div>
+        <div class="set-actions"><input type="number" id="parallel-builds" class="number-input" min="1" max="4" step="1" value="1" inputmode="numeric" aria-labelledby="parallel-builds-label" aria-describedby="parallel-builds-note"></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="pinned-label" data-i18n="builds.pinned">Pinned builds</strong><p class="form-note" id="pinned-note" data-i18n="builds.pinned.note">Pin a version in a project's version list to keep it. Pinned versions are never removed by the ten-version limit and survive studying the site again. Delete project still removes them.</p></div>
+        <div class="set-actions"><output id="pinned-size" class="set-value" aria-labelledby="pinned-label"></output></div>
+      </div>
+    </div>
+    <div class="set-group" id="assets-settings">
+      <h3 id="assets-title" data-i18n="assets.settings.title">Game assets</h3>
+      <p class="form-note" data-i18n="assets.settings.note">Pictures and 3D models for Godot games, made with fal.ai and paid from your own fal.ai account. Nothing is bought without your OK.</p>
+      <div class="set-row">
+        <div class="set-text"><strong id="fal-key-label" data-i18n="assets.key">fal.ai key</strong><p class="form-note" id="fal-key-state"></p></div>
+        <div class="set-actions"><input type="password" id="fal-key" autocomplete="off" spellcheck="false" aria-labelledby="fal-key-label"><button type="button" id="fal-key-save" data-i18n="assets.key.save">Save key</button><button type="button" id="fal-key-remove" class="ghost" data-i18n="common.remove">Remove</button></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="asset-default-budget-label" data-i18n="assets.defaultBudget">Budget for a new game</strong><p class="form-note" id="asset-default-budget-note" data-i18n="assets.defaultBudget.note">What a game may spend on pictures and models before you must raise it, in US dollars. Each game keeps its own.</p></div>
+        <div class="set-actions"><input type="number" id="asset-default-budget" class="number-input" min="0" max="1000" step="0.5" aria-labelledby="asset-default-budget-label" aria-describedby="asset-default-budget-note"></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="picture-model-label" data-i18n="assets.pictureModel">Picture model</strong><p class="form-note" id="picture-model-note" data-i18n="assets.pictureModel.note">What pictures are made with. A 3D model described in words always starts from a FLUX.1 schnell picture.</p></div>
+        <div class="set-actions"><select id="picture-model" aria-labelledby="picture-model-label" aria-describedby="picture-model-note"></select></div>
+      </div>
+      <p id="assets-settings-status" class="form-note" role="status"></p>
+    </div>
+    <p id="builds-settings-status" class="form-note" role="status"></p>
+  </section>
+  <section id="settings-safety" class="settings-section" aria-labelledby="safety-title" hidden>
+    <p class="form-note settings-intro" id="safety-intro" data-i18n="safety.intro">Safety decides when TwinStudio stops to ask you and what it may do by itself. A project can change these choices on its own page.</p>
+    <div class="set-group">
+      <h3 id="safety-title" data-i18n="settings.safety">Safety</h3>
+      <div class="set-row">
+        <div class="set-text"><strong id="builder-questions-label" data-i18n="safety.questions">Builder’s questions</strong><p class="form-note" id="builder-questions-note" data-i18n="safety.questions.note">Before a model build, the builder may ask up to three short questions about anything unclear. Go ahead builds at once and lets the builder make sensible choices.</p></div>
+        <div class="set-actions"><select id="builder-questions" aria-labelledby="builder-questions-label" aria-describedby="builder-questions-note"><option value="ask" data-i18n="safety.questions.ask">Check with me</option><option value="decide" data-i18n="safety.questions.decide">Go ahead</option></select></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="auto-mode-label" data-i18n="safety.auto">Auto mode</strong><p class="form-note" id="auto-mode-note" data-i18n="safety.auto.note">After a build, TwinStudio compares the page and refines it by itself until it reaches the likeness goal or the round limit. It runs only where Refine is available.</p></div>
+        <div class="set-actions"><input type="checkbox" id="auto-mode" aria-labelledby="auto-mode-label" aria-describedby="auto-mode-note"></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="safety.limits">Limits that never change</strong><p class="form-note" data-i18n="safety.limits.note">TwinStudio writes only inside the project’s folder, never publishes anything, never installs or runs downloaded tools, and never runs the program being studied.</p></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <h3 id="safety-cloud-title" data-i18n="safety.cloud.title">Cloud sending</h3>
+      <div class="set-row">
+        <div class="set-text"><strong id="safety-cloud-label" data-i18n="safety.cloud.ask">Ask before sending to a cloud AI</strong><p class="form-note" data-i18n="safety.cloud.note">Every cloud request asks first. Choosing Always for this project there stops the question for that project and that provider only. Local only still blocks every cloud request.</p><output id="safety-approved-count" class="set-value" aria-labelledby="safety-cloud-label"></output></div>
+        <div class="set-actions"><button type="button" id="safety-revoke-all" data-i18n="safety.cloud.revokeAll">Take all back</button></div>
+      </div>
+    </div>
+    <div class="set-group">
+      <h3 data-i18n="safety.also">Also in place</h3>
+      <div class="set-row">
+        <div class="set-text"><strong id="safety-deep-label" data-i18n="safety.deep">Full studies</strong><p class="form-note" data-i18n="safety.deep.note">The first switch to Full in the top bar asks once for your confirmation.</p><output id="safety-deep-state" class="set-value" aria-labelledby="safety-deep-label"></output></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong data-i18n="safety.engines">Engine downloads</strong><p class="form-note" data-i18n="safety.engines.note">Every download asks first and is checked against the release’s SHA-256 checksum before it is unpacked.</p></div>
+        <div class="set-actions"><button type="button" id="safety-open-engines" data-i18n="safety.engines.open">Open Engines</button></div>
+      </div>
+      <div class="set-row">
+        <div class="set-text"><strong id="safety-local-label" data-i18n="safety.localOnly">Local only</strong><p class="form-note" data-i18n="safety.localOnly.note">Set in Privacy. While it is on, nothing is sent to a cloud AI.</p><output id="safety-local-state" class="set-value" aria-labelledby="safety-local-label"></output></div>
+        <div class="set-actions"><button type="button" id="safety-open-privacy" data-i18n="safety.privacy.open">Open Privacy</button></div>
+      </div>
+    </div>
+    <p id="safety-settings-status" class="form-note" role="status"></p>
+  </section>
+  </div>
+</dialog>
+<dialog id="help" aria-labelledby="help-title">
+  <div class="settings-heading help-heading">
+    <h2 id="help-title" data-i18n="help.title">TwinStudio Help</h2>
+    <label class="help-search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><input type="search" id="help-search" maxlength="120" autocomplete="off" spellcheck="false" dir="auto" placeholder="Search questions and answers" data-i18n-placeholder="help.search.placeholder" aria-label="Search Help" data-i18n-aria-label="help.search" aria-describedby="help-search-status"></label>
+    <button type="button" id="close-help" data-i18n="common.close">Close</button>
+  </div>
+  <div class="settings-layout help-layout">
+  <nav class="settings-nav help-nav" aria-label="Help sections" data-i18n-aria-label="help.sections">
+    <button type="button" data-help-section="help-start" aria-controls="help-start" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 1.800 5.200L19 10l-5.200 1.800L12 17l-1.800-5.200L5 10l5.200-1.800z"/></svg><span data-i18n="help.s.start">Getting started</span></button>
+    <button type="button" data-help-section="help-study" aria-controls="help-study" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><span data-i18n="help.s.study">Studying a website</span></button>
+    <button type="button" data-help-section="help-build" aria-controls="help-build" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></svg><span data-i18n="help.s.build">Building</span></button>
+    <button type="button" data-help-section="help-compare" aria-controls="help-compare" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7.500" height="14" rx="2"/><rect x="13.500" y="5" width="7.500" height="14" rx="2"/><path d="M6.750 9v6M17.250 9v6"/></svg><span data-i18n="help.s.compare">Comparing and refining</span></button>
+    <button type="button" data-help-section="help-change" aria-controls="help-change" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.500 6.500 4 4"/></svg><span data-i18n="help.s.change">Ask for a change</span></button>
+    <button type="button" data-help-section="help-projects" aria-controls="help-projects" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span data-i18n="help.s.projects">Projects and versions</span></button>
+    <button type="button" data-help-section="help-advanced" aria-controls="help-advanced" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i18n="help.s.advanced">Advanced mode and the workbench</span></button>
+    <button type="button" data-help-section="help-inspect" aria-controls="help-inspect" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg><span data-i18n="help.s.inspect">Inspect programs and Engines</span></button>
+    <button type="button" data-help-section="help-plugins" aria-controls="help-plugins" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h3a2 2 0 1 1 4 0h3v3a2 2 0 1 1 0 4v4H5v-4a2 2 0 1 0 0-4z"/><path d="M15 11h4v8h-4"/></svg><span data-i18n="help.s.plugins">Plugins</span></button>
+    <button type="button" data-help-section="help-safety" aria-controls="help-safety" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg><span data-i18n="help.s.safety">Safety and privacy</span></button>
+    <button type="button" data-help-section="help-settings" aria-controls="help-settings" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.900 4.900 7 7M17 17l2.100 2.100M4.900 19.100 7 17M17 7l2.100-2.100"/></svg><span data-i18n="help.s.settings">Settings and languages</span></button>
+    <button type="button" data-help-section="help-trouble" aria-controls="help-trouble" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.500v5.500M12 16.500v.5"/></svg><span data-i18n="help.s.trouble">Troubleshooting</span></button>
+    <button type="button" data-help-section="help-guide" aria-controls="help-guide" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/><circle cx="15" cy="14.500" r="1.500"/></svg><span data-i18n="help.s.guide">Visual guide</span></button>
+    <button type="button" data-help-section="help-feedback" aria-controls="help-feedback" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.500h8M8 12.500h5"/></svg><span data-i18n="help.s.feedback">Feedback</span></button>
+  </nav>
+  <div class="help-body" id="help-body">
+    <p id="help-search-status" class="help-search-status" role="status"></p>
+    <section id="help-start" class="help-section" data-help-topic aria-labelledby="help-start-title">
+      <h3 id="help-start-title" data-i18n="help.s.start">Getting started</h3>
+      <details class="help-q" id="help-q-start-what"><summary data-i18n="help.start.what.q">What does TwinStudio make?</summary><p data-i18n="help.start.what.a">TwinStudio turns a short description into a working project: a website, an app, an original game or a small code tool. Most builds are one self-contained HTML page that you can preview in TwinStudio and export as a file; a game built by a coding agent is a project for its game engine instead. It can also study a public website you want to recreate and inspect programs on your PC.</p></details>
+      <details class="help-q" id="help-q-start-first"><summary data-i18n="help.start.first.q">How do I start a project?</summary><p data-i18n="help.start.first.a">On the home screen, describe what you want, pick a project type (Website, App, Original game, Code tool or Start fresh) or an idea card, and press Continue. The full brief opens: give it a name, add a reference address or pictures if you like, choose who builds it under Built by, and press Start build.</p></details>
+      <details class="help-q" id="help-q-builder"><summary data-i18n="help.builder.q">Which builder should I choose?</summary><p data-i18n="help.builder.a">Automatic makes a runnable starter page at once, without any AI. An AI on this computer, on your home network or from a cloud provider builds from your brief and can then refine the page and make changes; add one in Settings → AI Builders. A named builder only records your choice for later and builds nothing.</p></details>
+      <details class="help-q" id="help-q-start-modes"><summary data-i18n="help.start.modes.q">What are Continue a project and Inspect software?</summary><p data-i18n="help.start.modes.a">Continue a project picks a folder on your PC and saves a brief of the changes you want, for later work; it does not build anything yet. Inspect software reads a program file, a folder or a public website and reports what it finds, without running it.</p></details>
+    </section>
+    <section id="help-study" class="help-section" data-help-topic aria-labelledby="help-study-title" hidden>
+      <h3 id="help-study-title" data-i18n="help.s.study">Studying a website</h3>
+      <details class="help-q" id="help-q-study"><summary data-i18n="help.study.q">What does Study website keep?</summary><p data-i18n="help.study.a">It opens the public HTTPS page in a hidden, private TwinStudio window and takes screenshots at 1440, 768 and 390 pixels wide. Skimmed, the default, keeps only what a visitor sees: screenshots, colours, fonts, layout, headings, links, form fields, visible text and simple accessibility counts. Full also keeps the page’s own HTML, its style sheets and the list of requests it made. A short summary is added to your reference notes.</p></details>
+      <details class="help-q" id="help-q-study-modes"><summary data-i18n="help.study.modes.q">Skimmed or Full: which should I use?</summary><p data-i18n="help.study.modes.a">Use Skimmed for any public site: only what a visitor sees is kept. Use Full only for your own site or one you are allowed to study, because it keeps the page’s code. The switch in the top bar sets where new studies start, and the switch beside Study website can change it for one study. The first switch to Full in the top bar asks you to confirm once.</p></details>
+      <details class="help-q" id="help-q-study-pages"><summary data-i18n="help.study.pages.q">Can a study visit more than one page?</summary><p data-i18n="help.study.pages.a">Yes. Set Extra website pages in Settings → Builds (0 to 6). The study then also visits that many other pages of the same site, picked from the first page’s links, under the same rules. Compare and refine still use the main page only.</p></details>
+      <details class="help-q" id="help-q-reference"><summary data-i18n="help.reference.q">Why didn’t the website load?</summary><p data-i18n="help.reference.a">Use the final public https:// address. TwinStudio refuses plain http, addresses with a user name or password, and addresses on your own network. Pages behind a sign-in, a cookie wall or a bot check are captured as a visitor sees them. A study stops after 90 seconds, and pages taller than 6,000 pixels are cut off. You can still write reference notes by hand.</p></details>
+    </section>
+    <section id="help-build" class="help-section" data-help-topic aria-labelledby="help-build-title" hidden>
+      <h3 id="help-build-title" data-i18n="help.s.build">Building</h3>
+      <details class="help-q" id="help-q-build-start"><summary data-i18n="help.build.start.q">What happens when I press Start build?</summary><p data-i18n="help.build.start.a">TwinStudio saves the brief and builds the page. Automatic finishes at once. With an AI, the build runs in the background and the status line shows its progress, so you can keep working or start another project. Cancel build stops it; the project stays saved so you can try again.</p></details>
+      <details class="help-q" id="help-q-build-questions"><summary data-i18n="help.build.questions.q">Why does the builder ask me questions?</summary><p data-i18n="help.build.questions.a">With Builder’s questions set to Check with me (Settings → Safety, or a project’s Approvals), a model build first asks the AI whether anything important is unclear. It may ask up to three short questions, each with a few choices. Pick your answers and press Build with my answers, or press Let the AI decide. Choose Go ahead to skip the questions.</p></details>
+      <details class="help-q" id="help-q-visual"><summary data-i18n="help.visual.q">What does Use images as a visual goal do?</summary><p data-i18n="help.visual.a">Off keeps your attached pictures on your PC as references only. On sends them to an AI on this computer or your home network that accepts images, to guide colours, layout and style (PNG, JPEG or WebP, up to 2 MiB each and 8 MiB in all). Attached pictures are never sent to a cloud AI; for a website with a study, its screenshots can guide a cloud AI that reads images. Turn it off if your model reads text only.</p></details>
+      <details class="help-q" id="help-q-build-paused"><summary data-i18n="help.build.paused.q">My build paused. What now?</summary><p data-i18n="help.build.paused.a">A build pauses when you cancel it, when the AI sends nothing for two minutes, or when its reply is cut off. The project stays saved with its brief. Open it and press Try again, or Use another AI to switch builders. After a restart, attach your pictures again if you want them used.</p></details>
+      <details class="help-q" id="help-q-build-agents"><summary data-i18n="help.build.agents.q">What is a coding agent, and how do I use one?</summary><p data-i18n="help.build.agents.a">A coding agent such as OpenCode or Claude Code is a program on your PC that writes a project as a folder of files (index.html with its own CSS, scripts and pictures) instead of one page. TwinStudio finds the agents installed on this PC and lists them in Settings → AI Builders → Coding agents. Choose one in Built by, pick its model, and start the build. The first build becomes version 1; Ask for a change works on a copy of the version in use, and nothing changes until you press Keep.</p></details>
+      <details class="help-q" id="help-q-build-agent-safety"><summary data-i18n="help.build.agentSafety.q">What may a coding agent do on my PC?</summary><p data-i18n="help.build.agentSafety.a">It runs with its own permission switches set to edit files only in the project's work folder: no commands, no web and no MCP servers. Just ask lets it read only. After it stops, TwinStudio checks the folder itself: it removes links that point outside, drops node_modules and .git, and refuses a folder over 2,000 files or 50 MB. A run stops after 20 minutes, and Cancel stops it and everything it started.</p></details>
+      <details class="help-q" id="help-q-build-agent-cloud"><summary data-i18n="help.build.agentCloud.q">Does a coding agent send my project to the cloud?</summary><p data-i18n="help.build.agentCloud.a">Claude Code always sends the project's files and your request to Anthropic, so TwinStudio asks before every build, change and question; there is no Always for this project. OpenCode with a model on this PC or your home network sends nothing to the internet and does not ask. With a cloud model it asks every time. Local only blocks cloud agents.</p></details>
+      <details class="help-q" id="help-q-build-engines"><summary data-i18n="help.build.engines.q">Which game engines can a coding agent use?</summary><p data-i18n="help.build.engines.a">Four, picked under Game engine when you create the game: Godot 4 (scenes and GDScript, checked and played with Godot), Rust (Rust code with macroquad), Unreal Engine 5 (C++, with the level built in code from the engine’s basic shapes) and Unity 6 (C# scripts, with the level built in code). Rust, Unreal and Unity games are programs of their own, so TwinStudio builds, checks and plays them only inside its safety box, with no network and no access to your files. Settings → Engines shows what each engine needs on this PC, and there you can pick the graphics card Godot, Unreal and Unity games play on.</p></details>
+      <details class="help-q" id="help-q-build-godot"><summary data-i18n="help.build.godot.q">How are games built with Godot?</summary><p data-i18n="help.build.godot.a">With Godot chosen, a Game project built by a coding agent becomes a Godot 4 project: scenes and GDScript only, drawn with Godot's own shapes. Get Godot first in Settings → Engines. After the agent writes the files, TwinStudio runs Godot without a window to look for errors and sends them back to the agent, up to three times. Play on the project page runs the game in its own Godot window, and Open in Godot opens it in the editor.</p></details>
+      <details class="help-q" id="help-q-build-godot-safety"><summary data-i18n="help.build.godotSafety.q">What does TwinStudio check before it runs a Godot game?</summary><p data-i18n="help.build.godotSafety.a">Before Godot starts, TwinStudio reads every scene, script and project file. It refuses the game without running it if it uses the network, starts other programs, loads native code or C#, has add-ons or editor plugins, or reads or writes files outside the project and its own save folder. The game's saves stay in TwinStudio's project folder, not in your Windows profile.</p></details>
+      <details class="help-q" id="help-q-build-queue"><summary data-i18n="help.build.queue.q">Can several builds run at once?</summary><p data-i18n="help.build.queue.a">Builds at once in Settings → Builds sets how many AI builds and refinements run together (1 to 4, default 1). The others wait in the list under the status line, each with its own Cancel. A local model server answers one request at a time, so a higher number mainly helps cloud AIs.</p></details>
+    </section>
+    <section id="help-compare" class="help-section" data-help-topic aria-labelledby="help-compare-title" hidden>
+      <h3 id="help-compare-title" data-i18n="help.s.compare">Comparing and refining</h3>
+      <details class="help-q" id="help-q-compare-what"><summary data-i18n="help.compare.what.q">What does Compare with original do?</summary><p data-i18n="help.compare.what.a">For a website with a study, it takes screenshots of your build at the same three widths, in a sealed window that cannot reach the network, and scores how alike it is to the original. Likeness is half how it looks and half its structure: colours, fonts, headings, sections, forms, links and text. The biggest differences are listed first.</p></details>
+      <details class="help-q" id="help-q-compare-refine"><summary data-i18n="help.compare.refine.q">How does Refine work?</summary><p data-i18n="help.compare.refine.a">Refine sends your page and its differences to the AI and asks for a closer version, one round at a time. Each round is compared and saved as a new version. It stops at the likeness goal, after the round limit (at most 6), after two rounds in a row without a gain of at least one point, or when you cancel. The best version is then put in use.</p></details>
+      <details class="help-q" id="help-q-compare-why"><summary data-i18n="help.compare.why.q">Why can’t I press Refine?</summary><p data-i18n="help.compare.why.a">Refine needs an AI builder; Automatic and named builders cannot refine. It also needs something to compare with: a website study, or for an app or game, your attached pictures with Match my pictures turned on in Settings → Builds. An AI that is turned off, or a cloud AI while Local only is on, cannot refine either.</p></details>
+      <details class="help-q" id="help-q-compare-auto"><summary data-i18n="help.compare.auto.q">What is Auto mode?</summary><p data-i18n="help.compare.auto.a">With Auto mode on (Settings → Safety, or a project’s Approvals), TwinStudio compares and refines by itself after a build that worked, exactly as if you pressed Refine. It runs only where Refine is possible, and a cloud AI still asks first. Its steps are marked in What happened.</p></details>
+    </section>
+    <section id="help-change" class="help-section" data-help-topic aria-labelledby="help-change-title" hidden>
+      <h3 id="help-change-title" data-i18n="help.s.change">Ask for a change</h3>
+      <details class="help-q" id="help-q-change-how"><summary data-i18n="help.change.how.q">How do I ask for a change?</summary><p data-i18n="help.change.how.a">Open a built project, type what you want in the change box under What happened, and press Send. Change it asks the AI for a whole new page; Just ask only answers your question in words and changes nothing. To use another AI for the next request only, type /ai in the box or find it in Shortcuts.</p></details>
+      <details class="help-q" id="help-q-change-review"><summary data-i18n="help.change.review.q">What do Keep and Discard do?</summary><p data-i18n="help.change.review.a">A change waits as a draft, shown Before and After at 1440, 768 and 390 pixels. Keep saves it as the next version and puts it in use. Discard deletes it, and nothing in the project changes. Only one change can wait at a time, and it is still there after a restart.</p></details>
+      <details class="help-q" id="help-q-change-undo"><summary data-i18n="help.change.undo.q">Can I undo a change?</summary><p data-i18n="help.change.undo.a">Yes. Type /undo in the change box, or choose Undo in Shortcuts, to use the version before the one in use again. A compared project also lists its versions with Use this version. You can switch back at any time.</p></details>
+      <details class="help-q" id="help-q-change-refused"><summary data-i18n="help.change.refused.q">Why was my change refused?</summary><p data-i18n="help.change.refused.a">A change needs an AI builder, not Automatic. A page whose HTML is longer than 60,000 characters is too long to change in one request, and nothing is sent. Keep or discard a waiting change first, and wait for a running build or comparison to finish.</p></details>
+    </section>
+    <section id="help-projects" class="help-section" data-help-topic aria-labelledby="help-projects-title" hidden>
+      <h3 id="help-projects-title" data-i18n="help.s.projects">Projects and versions</h3>
+      <details class="help-q" id="help-q-exports"><summary data-i18n="help.exports.q">Where are my projects saved?</summary><p data-i18n="help.exports.a">Your projects are listed under Saved briefs in the side rail. By default they are stored in TwinStudio’s own folder in your Windows profile; Settings → General → Save new projects in chooses another folder. Open folder on the project card shows a project’s files. Export HTML saves the page as an editable file wherever you choose.</p></details>
+      <details class="help-q" id="help-q-projects-versions"><summary data-i18n="help.projects.versions.q">How many versions are kept?</summary><p data-i18n="help.projects.versions.a">Every build is version 1, and each refinement round or kept change adds the next number. The newest 10 versions are kept; the one in use and the best one are never dropped. Pin a version to keep it past that limit and when the site is studied again. Delete project still removes pinned versions.</p></details>
+      <details class="help-q" id="help-q-projects-manage"><summary data-i18n="help.projects.manage.q">How do I rename, copy or delete a project?</summary><p data-i18n="help.projects.manage.a">Use the buttons on the project card. Rename changes only the name. Duplicate makes a new project with the same brief and the page in use as its version 1; the study, history and approvals are not copied. Delete project asks first, then removes the project with its study, versions and waiting change.</p></details>
+    </section>
+    <section id="help-advanced" class="help-section" data-help-topic aria-labelledby="help-advanced-title" hidden>
+      <h3 id="help-advanced-title" data-i18n="help.s.advanced">Advanced mode and the workbench</h3>
+      <details class="help-q" id="help-q-advanced-what"><summary data-i18n="help.advanced.what.q">What does Advanced mode add?</summary><p data-i18n="help.advanced.what.a">Turn it on with the Simple / Advanced switch in the top bar or in Settings → General. It adds Details under What happened, with the numbers stored for each step and a Full log, and the Inspect workbench. The Shortcuts button is hidden; type / in the change box to open the list.</p></details>
+      <details class="help-q" id="help-q-advanced-workbench"><summary data-i18n="help.advanced.workbench.q">What is the workbench?</summary><p data-i18n="help.advanced.workbench.a">After you pick a program under Inspect software, Open in workbench uses REA and Ghidra to turn every function into readable pseudo-C. It needs Advanced mode and Full. The first run can take several minutes; the result is kept on this PC, so it opens at once next time. Stop decompiling keeps what is done, and Continue decompiling picks up from there.</p></details>
+      <details class="help-q" id="help-q-advanced-ask"><summary data-i18n="help.advanced.ask.q">Who answers Ask the AI in the workbench?</summary><p data-i18n="help.advanced.ask.a">Only an AI on this computer or on your home network; cloud AIs are never offered, so the code stays with you. It reads the selected function and your question. The lines it relied on appear as buttons that jump to the code.</p></details>
+    </section>
+    <section id="help-inspect" class="help-section" data-help-topic aria-labelledby="help-inspect-title" hidden>
+      <h3 id="help-inspect-title" data-i18n="help.s.inspect">Inspect programs and Engines</h3>
+      <details class="help-q" id="help-q-inspect-what"><summary data-i18n="help.inspect.what.q">What does Inspect software read?</summary><p data-i18n="help.inspect.what.a">In Skimmed mode it identifies a program from its headers and tables: format, size, SHA-256 fingerprint, imported libraries, signature and protections. Full also asks REA for an overview, which may open the program in Ghidra to count its functions and strings. The program is never run. Without REA, TwinStudio uses its own basic header check.</p></details>
+      <details class="help-q" id="help-q-inspect-engines"><summary data-i18n="help.inspect.engines.q">What are Engines?</summary><p data-i18n="help.inspect.engines.a">Engines are the analysis systems TwinStudio uses to look inside software, such as REA, Ghidra, Java, JADX and Apktool. Settings → Engines shows which are on this PC, and Check asks REA which are ready. Download fetches a tool’s official release from GitHub after you confirm, and checks it against its published SHA-256 checksum before unpacking it. Godot, Rust, Unreal Engine and Unity are used for Game projects built by a coding agent; Settings → Engines shows what each one needs.</p></details>
+    </section>
+    <section id="help-plugins" class="help-section" data-help-topic aria-labelledby="help-plugins-title" hidden>
+      <h3 id="help-plugins-title" data-i18n="help.s.plugins">Plugins</h3>
+      <details class="help-q" id="help-q-plugins-what"><summary data-i18n="help.plugins.what.q">What are plugins?</summary><p data-i18n="help.plugins.what.a">Plugins are MCP servers whose tools an AI may call: a program on this PC started by a command, or a server already running at an address. Add them in Settings → Plugins, or use Import to copy the ones set up for Claude Code or Codex; imported plugins start turned off. The first time a command plugin starts, TwinStudio shows the exact command and asks you.</p></details>
+      <details class="help-q" id="help-q-plugins-where"><summary data-i18n="help.plugins.where.q">When can the AI use plugins?</summary><p data-i18n="help.plugins.where.a">Only in Ask for a change and in the workbench’s Ask the AI, and only with an AI on this computer or your home network. Cloud AIs never get plugins, and no tool result is sent to the cloud. Every tool call first shows an approval card: Allow once, Always allow this plugin in this project, or Deny.</p></details>
+    </section>
+    <section id="help-safety" class="help-section" data-help-topic aria-labelledby="help-safety-title" hidden>
+      <h3 id="help-safety-title" data-i18n="help.s.safety">Safety and privacy</h3>
+      <details class="help-q" id="help-q-safety-cloud"><summary data-i18n="help.safety.cloud.q">What is sent to a cloud AI?</summary><p data-i18n="help.safety.cloud.a">Before every cloud request TwinStudio asks you, and shows the provider, the model and what will be sent; declining sends nothing. Your attached pictures stay on your PC. Always for this project stops the question for that project and that provider only; take it back on the project card or in Settings → Safety. The provider may charge for its use.</p></details>
+      <details class="help-q" id="help-q-safety-local"><summary data-i18n="help.safety.local.q">What does Local only do?</summary><p data-i18n="help.safety.local.a">Local only, in Settings → Privacy, blocks every request to a cloud AI, including its model list, whatever a project approved before. AIs on this computer, AIs on your home network and Automatic keep working.</p></details>
+      <details class="help-q" id="help-q-safety-limits"><summary data-i18n="help.safety.limits.q">What will TwinStudio never do?</summary><p data-i18n="help.safety.limits.a">It writes only inside the project’s folder, never publishes anything, never installs or runs downloaded tools, and never runs the program being studied. Studies, comparisons and previews open in sandboxed windows, and a preview cannot reach the network.</p></details>
+    </section>
+    <section id="help-settings" class="help-section" data-help-topic aria-labelledby="help-settings-title" hidden>
+      <h3 id="help-settings-title" data-i18n="help.s.settings">Settings and languages</h3>
+      <details class="help-q" id="help-q-language"><summary data-i18n="help.language.q">Which languages does TwinStudio speak?</summary><p data-i18n="help.language.a">Eighteen. Choose one in Settings → General → Language, and it applies at once; System follows your Windows display language. In Arabic the whole window reads right to left. Windows dialogs from TwinStudio are in English or Arabic only, and some technical errors stay in English.</p></details>
+      <details class="help-q" id="help-q-settings-ai"><summary data-i18n="help.settings.ai.q">How do I add an AI?</summary><p data-i18n="help.settings.ai.a">Open Settings → AI Builders → Add an AI. On this computer takes a local server address on 127.0.0.1 and a model name; On my home network takes a private address on your network; Cloud provider takes an API key, which is stored encrypted. Detect looks for model servers on the usual local ports and fills in the form for you to check. Test connection checks a server without sending a brief.</p></details>
+    </section>
+    <section id="help-trouble" class="help-section" data-help-topic aria-labelledby="help-trouble-title" hidden>
+      <h3 id="help-trouble-title" data-i18n="help.s.trouble">Troubleshooting</h3>
+      <details class="help-q" id="help-q-trouble-rea"><summary data-i18n="help.trouble.rea.q">Inspect says REA was not found.</summary><p data-i18n="help.trouble.rea.a">TwinStudio looks for REA in its usual folders and on PATH. If yours is elsewhere, open Settings → Engines, press Choose… beside REA and pick its rea-agents folder, then press Check. Until then, Inspect software uses TwinStudio’s basic header check, and the workbench cannot run.</p></details>
+      <details class="help-q" id="help-q-trouble-ghidra"><summary data-i18n="help.trouble.ghidra.q">REA says my Ghidra is too old or will not start.</summary><p data-i18n="help.trouble.ghidra.a">Open Settings → Engines and press Download beside Ghidra to get the latest official release, or Choose… to pick a newer Ghidra you already have. Recent Ghidra needs a recent Java (JDK 25 for Ghidra 12.2 and later), which you can download the same way. TwinStudio hands the Ghidra and Java you chose to REA; press Check to see that REA finds them.</p></details>
+      <details class="help-q" id="help-q-trouble-local"><summary data-i18n="help.trouble.local.q">My local AI won’t connect.</summary><p data-i18n="help.trouble.local.a">Make sure the model server is running and speaks the OpenAI API format. In Settings → AI Builders, press Edit on that AI, then Test connection. On this computer accepts only http://127.0.0.1 addresses; use On my home network for another PC. Detect finds servers such as Ollama, LM Studio and llama.cpp on the usual ports and fills in the address and model. Also check that the AI is not turned off.</p></details>
+      <details class="help-q" id="help-q-trouble-context"><summary data-i18n="help.trouble.context.q">A build paused because the request is too big for the model.</summary><p data-i18n="help.trouble.context.a">Each model reads only so many tokens at once. TwinStudio already shortens requests to fit and says when it did; when even that is not enough, nothing is sent and the build pauses with the model’s limit. Raise the context size on the model server (for llama.cpp, a larger --ctx-size), or set Context size for that AI in Settings → AI Builders if the server allows it, then press Try again.</p></details>
+    </section>
+    <section id="help-guide" class="help-section guide" aria-labelledby="help-guide-title" hidden>
+      <h3 id="help-guide-title" data-i18n="help.s.guide">Visual guide</h3>
+      <p class="form-note" data-i18n="help.guide.intro">A quick picture of how TwinStudio works. The same steps are explained in words in the other sections.</p>
+      <h4 id="help-guide-flow-title" data-i18n="help.guide.flow">How a project flows</h4>
+      <ol class="guide-flow" aria-labelledby="help-guide-flow-title">
+        <li class="guide-step"><svg class="ic guide-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.500 2.700 3.800 5.700 3.800 9s-1.300 6.300-3.800 9c-2.500-2.700-3.800-5.700-3.800-9S9.500 5.700 12 3z"/></svg><strong data-i18n="pp.rail.study">Learn</strong><span data-i18n="help.guide.flow.study">Screenshots and design notes from a site you like.</span></li>
+        <li class="guide-step"><svg class="ic guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.700 6.300a4 4 0 0 0-5.400 5.400L3 18l3 3 6.300-6.300a4 4 0 0 0 5.400-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></svg><strong data-i18n="pp.rail.build">Make</strong><span data-i18n="help.guide.flow.build">Automatic or your AI makes the first page.</span></li>
+        <li class="guide-step"><svg class="ic guide-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="7.500" height="14" rx="2"/><rect x="13.500" y="5" width="7.500" height="14" rx="2"/><path d="M6.750 9v6M17.250 9v6"/></svg><strong data-i18n="help.guide.flow.compare">Compare</strong><span data-i18n="help.guide.flow.compareNote">Your build is scored against the original.</span></li>
+        <li class="guide-step"><svg class="ic guide-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.300-5.700M20 4v4h-4"/></svg><strong data-i18n="refine.run">Refine</strong><span data-i18n="help.guide.flow.refine">Rounds of fixes, each saved as a version.</span></li>
+        <li class="guide-step"><svg class="ic guide-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12.500 3 3 5-6"/></svg><strong data-i18n="pp.rail.ready">Done</strong><span data-i18n="help.guide.flow.ready">Preview it, or export the HTML.</span></li>
+      </ol>
+      <div class="guide-branch">
+        <span class="cap" data-i18n="help.guide.flow.branch">At any time after a build</span>
+        <div class="guide-branch-row"><span class="guide-chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.500 6.500 4 4"/></svg><span data-i18n="pp.composer.label">Ask for a change</span></span><svg class="ic guide-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span class="guide-chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.500 4 4 10-10"/></svg><span data-i18n="help.guide.flow.keep">Keep or Discard</span></span></div>
+        <p class="form-note" data-i18n="help.guide.flow.branchNote">Look at Before and After, then keep the new page or throw it away.</p>
+      </div>
+      <h4 id="help-guide-map-title" data-i18n="help.guide.map">The main window</h4>
+      <div class="guide-map">
+        <svg class="guide-map-art" viewBox="0 0 320 200" role="img" aria-label="A simple drawing of the main window with six numbered areas, explained in the list beside it." data-i18n-aria-label="help.guide.mapAria" aria-describedby="help-guide-map-legend"><rect class="map-window" x="1" y="1" width="318" height="198" rx="12"/><rect class="map-area map-rail" x="8" y="8" width="62" height="184" rx="6"/><rect class="map-line" x="16" y="22" width="40" height="4" rx="2"/><rect class="map-line" x="16" y="40" width="46" height="4" rx="2"/><rect class="map-line" x="16" y="50" width="38" height="4" rx="2"/><rect class="map-line" x="16" y="60" width="44" height="4" rx="2"/><rect class="map-line" x="16" y="172" width="30" height="4" rx="2"/><rect class="map-area map-top" x="76" y="8" width="236" height="22" rx="6"/><rect class="map-pill" x="84" y="13" width="42" height="12" rx="6"/><rect class="map-pill" x="132" y="13" width="42" height="12" rx="6"/><rect class="map-pill" x="262" y="13" width="42" height="12" rx="6"/><rect class="map-area map-new" x="76" y="36" width="110" height="156" rx="6"/><rect class="map-line" x="86" y="50" width="70" height="4" rx="2"/><rect class="map-field" x="86" y="62" width="90" height="44" rx="5"/><rect class="map-line" x="86" y="116" width="56" height="4" rx="2"/><rect class="map-pill map-go" x="136" y="170" width="40" height="14" rx="7"/><rect class="map-area map-page" x="192" y="36" width="64" height="118" rx="6"/><rect class="map-line" x="200" y="50" width="40" height="4" rx="2"/><rect class="map-line" x="200" y="62" width="48" height="4" rx="2"/><rect class="map-line" x="200" y="72" width="34" height="4" rx="2"/><rect class="map-line" x="200" y="82" width="44" height="4" rx="2"/><rect class="map-area map-change" x="192" y="160" width="64" height="32" rx="6"/><rect class="map-field" x="198" y="168" width="52" height="16" rx="5"/><rect class="map-area map-card" x="262" y="36" width="50" height="156" rx="6"/><rect class="map-field" x="268" y="44" width="38" height="26" rx="4"/><rect class="map-line" x="268" y="80" width="30" height="4" rx="2"/><rect class="map-line" x="268" y="90" width="36" height="4" rx="2"/><rect class="map-line" x="268" y="100" width="26" height="4" rx="2"/><g class="map-marker"><circle cx="186" cy="19" r="9"/><text x="186" y="23">1</text></g><g class="map-marker"><circle cx="18" cy="120" r="9"/><text x="18" y="124">2</text></g><g class="map-marker"><circle cx="86" cy="140" r="9"/><text x="86" y="144">3</text></g><g class="map-marker"><circle cx="202" cy="120" r="9"/><text x="202" y="124">4</text></g><g class="map-marker"><circle cx="287" cy="140" r="9"/><text x="287" y="144">5</text></g><g class="map-marker"><circle cx="224" cy="150" r="9"/><text x="224" y="154">6</text></g></svg>
+        <ol class="guide-legend" id="help-guide-map-legend"><li data-i18n="help.guide.map.1">Top bar: Skimmed or Full, Simple or Advanced, and the default AI.</li><li data-i18n="help.guide.map.2">Side rail: your saved projects, Settings and Help.</li><li data-i18n="help.guide.map.3">New project: describe it, pick a type and start.</li><li data-i18n="help.guide.map.4">Project page: What happened, step by step.</li><li data-i18n="help.guide.map.5">Project card: progress, approvals and actions.</li><li data-i18n="help.guide.map.6">Change box: ask for a change, or just ask.</li></ol>
+      </div>
+      <h4 data-i18n="help.guide.modes">Skimmed or Full</h4>
+      <div class="guide-cards">
+        <article class="guide-card" data-guide-card="clean">
+          <h5><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.500 3 8.300 7 10 4-1.700 7-5.500 7-10V6z"/></svg><span data-i18n="study.clean">Skimmed</span></h5>
+          <p data-i18n="help.guide.clean.lead">Keeps what a visitor sees.</p>
+          <ul><li data-i18n="help.guide.clean.1">Screenshots at 1440, 768 and 390 pixels</li><li data-i18n="help.guide.clean.2">Colours, fonts and layout</li><li data-i18n="help.guide.clean.3">Headings, links, forms and visible text</li></ul>
+        </article>
+        <article class="guide-card" data-guide-card="deep">
+          <h5><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7.500" y="3" width="4.500" height="9" rx="1.200"/><path d="M9.750 12v3M12 7h2.500M6 18h7.500M4 21h16M15 21a6.500 6.500 0 0 0 .300-12.500"/></svg><span data-i18n="study.deep">Full</span></h5>
+          <p data-i18n="help.guide.deep.lead">Also keeps the page’s own code.</p>
+          <ul><li data-i18n="help.guide.deep.1">Everything Skimmed keeps</li><li data-i18n="help.guide.deep.2">The page’s HTML and style sheets</li><li data-i18n="help.guide.deep.3">The requests the page made</li></ul>
+          <p class="form-note" data-i18n="help.guide.deep.note">For your own site, or one you are allowed to study.</p>
+        </article>
+      </div>
+      <h4 data-i18n="help.guide.ui">Simple or Advanced</h4>
+      <div class="guide-cards">
+        <article class="guide-card" data-guide-card="simple">
+          <h5><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.500" y="4.500" width="15" height="15" rx="4"/><path d="M9 12h6"/></svg><span data-i18n="ui.simple">Simple</span></h5>
+          <p data-i18n="help.guide.simple.lead">The everyday tools.</p>
+          <ul><li data-i18n="help.guide.simple.1">Create, build, compare and change</li><li data-i18n="help.guide.simple.2">A Shortcuts button in the change box</li></ul>
+        </article>
+        <article class="guide-card" data-guide-card="advanced">
+          <h5><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg><span data-i18n="ui.advanced">Advanced</span></h5>
+          <p data-i18n="help.guide.advanced.lead">Adds expert extras.</p>
+          <ul><li data-i18n="help.guide.advanced.1">Details and the full log of each step</li><li data-i18n="help.guide.advanced.2">The Inspect workbench for a program’s code</li><li data-i18n="help.guide.advanced.3">Type / in the change box for shortcuts</li></ul>
+        </article>
+      </div>
+    </section>
+    <section id="help-feedback" class="help-section" aria-labelledby="help-feedback-title" hidden>
+      <h3 id="help-feedback-title" data-i18n="help.feedback">Feedback</h3>
+      <div class="controls"><button type="button" data-feedback="bug" data-i18n="help.bug">Report a bug</button><button type="button" data-feedback="feature" data-i18n="help.feature">Request a feature</button></div>
+      <form id="feedback" hidden>
+        <label><span data-i18n="feedback.title">Title</span><input name="title" maxlength="120" required dir="auto"></label>
+        <label id="feedback-description"><span data-i18n="feedback.details">Details</span><textarea name="details" rows="4" maxlength="6000" required dir="auto"></textarea></label>
+        <p class="form-note" id="feedback-note-github" data-i18n="feedback.githubNote" hidden>Opens GitHub in your browser with your report filled in. Check it there and press Submit. You need a free GitHub account. TwinStudio sends nothing by itself.</p>
+        <p class="form-note" id="feedback-note-file" data-i18n="feedback.note">Save a text file to share yourself. TwinStudio attaches no logs or files.</p>
+        <div class="controls"><button type="submit" class="primary" id="feedback-github" data-i18n="feedback.github" hidden>Continue on GitHub</button><button type="button" id="feedback-save" data-i18n="feedback.save">Save feedback file</button></div>
+      </form>
+      <p id="help-status" role="status"></p>
+    </section>
+  </div>
+  </div>
+</dialog>
+<dialog id="tour" class="tour" aria-labelledby="tour-heading" aria-describedby="tour-count">
+  <p class="cap tour-label" id="tour-heading" data-i18n="tour.label">Welcome to TwinStudio</p>
+  <section class="tour-card" data-tour-card="1" aria-labelledby="tour-title-1">
+    <svg class="tour-art" viewBox="0 0 116 96" aria-hidden="true"><rect class="tour-tile" x="14" y="14" width="40" height="30" rx="7"/><rect class="tour-tile" x="62" y="14" width="40" height="30" rx="7"/><rect class="tour-tile" x="14" y="52" width="40" height="30" rx="7"/><rect class="tour-tile tour-hot" x="62" y="52" width="40" height="30" rx="7"/><circle class="tour-mark" cx="34" cy="29" r="7"/><rect class="tour-mark" x="72" y="22" width="20" height="14" rx="3"/><path class="tour-stroke" d="M24 67h20M34 60v14"/><path class="tour-stroke" d="m82 59 2.500 5 5 1-3.500 3.500 1 5-5-2.500-5 2.500 1-5-3.500-3.500 5-1z"/></svg>
+    <h2 id="tour-title-1" data-i18n="tour.1.title">Pick what to recreate</h2>
+    <p data-i18n="tour.1.text">Choose a website, an app, a game, or start fresh. Describe it in your own words, or pick an idea card.</p>
+  </section>
+  <section class="tour-card" data-tour-card="2" hidden aria-labelledby="tour-title-2">
+    <svg class="tour-art" viewBox="0 0 116 96" aria-hidden="true"><rect class="tour-tile" x="14" y="12" width="88" height="54" rx="8"/><rect class="tour-line" x="24" y="24" width="50" height="5" rx="2.500"/><rect class="tour-line" x="24" y="35" width="66" height="5" rx="2.500"/><rect class="tour-line" x="24" y="46" width="40" height="5" rx="2.500"/><rect class="tour-tile tour-hot" x="30" y="72" width="56" height="14" rx="7"/><circle class="tour-mark" cx="40" cy="79" r="3"/></svg>
+    <h2 id="tour-title-2" data-i18n="tour.2.title">Describe it and choose the AI</h2>
+    <p data-i18n="tour.2.text">Add a reference address or pictures if you like. Under Built by, choose Automatic or one of your AIs.</p>
+  </section>
+  <section class="tour-card" data-tour-card="3" hidden aria-labelledby="tour-title-3">
+    <svg class="tour-art" viewBox="0 0 116 96" aria-hidden="true"><rect class="tour-tile" x="10" y="14" width="44" height="50" rx="6"/><rect class="tour-tile tour-hot" x="62" y="14" width="44" height="50" rx="6"/><rect class="tour-line" x="17" y="24" width="30" height="5" rx="2.500"/><rect class="tour-line" x="69" y="24" width="30" height="5" rx="2.500"/><rect class="tour-line" x="17" y="34" width="22" height="5" rx="2.500"/><rect class="tour-line" x="69" y="34" width="22" height="5" rx="2.500"/><rect class="tour-meter" x="18" y="74" width="80" height="8" rx="4"/><rect class="tour-meter-fill" x="18" y="74" width="60" height="8" rx="4"/></svg>
+    <h2 id="tour-title-3" data-i18n="tour.3.title">Build, then compare and refine</h2>
+    <p data-i18n="tour.3.text">Start build makes the first page. For a website you studied, Compare scores it against the original and Refine improves it round by round.</p>
+  </section>
+  <section class="tour-card" data-tour-card="4" hidden aria-labelledby="tour-title-4">
+    <svg class="tour-art" viewBox="0 0 116 96" aria-hidden="true"><rect class="tour-tile" x="10" y="16" width="40" height="46" rx="6"/><rect class="tour-tile tour-hot" x="66" y="16" width="40" height="46" rx="6"/><path class="tour-stroke tour-flip" d="M54 39h8M58 35l4 4-4 4"/><path class="tour-stroke" d="m76 39 5 5 10-11"/><rect class="tour-line" x="18" y="28" width="24" height="5" rx="2.500"/><rect class="tour-line" x="18" y="38" width="16" height="5" rx="2.500"/><rect class="tour-tile" x="30" y="70" width="56" height="14" rx="7"/></svg>
+    <h2 id="tour-title-4" data-i18n="tour.4.title">Ask for a change, keep the version you like</h2>
+    <p data-i18n="tour.4.text">Type a change in the box on the project page. Look at Before and After, then Keep or Discard. Older versions stay ready to use again.</p>
+  </section>
+  <div class="tour-dots" aria-hidden="true"><i data-tour-dot="1"></i><i data-tour-dot="2"></i><i data-tour-dot="3"></i><i data-tour-dot="4"></i></div>
+  <div class="tour-foot">
+    <button type="button" id="tour-skip" class="ghost" data-i18n="tour.skip">Skip</button>
+    <span class="cap tour-count" id="tour-count" aria-live="polite"></span>
+    <button type="button" id="tour-back"><svg class="ic tour-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span data-i18n="tour.back">Back</span></button>
+    <button type="button" id="tour-next" class="primary"><span data-i18n="tour.next">Next</span><svg class="ic tour-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    <button type="button" id="tour-help" hidden data-i18n="tour.openHelp">Open Help</button>
+    <button type="button" id="tour-done" class="primary" hidden data-i18n="tour.done">Done</button>
+  </div>
+</dialog>
+</body>
+</html>

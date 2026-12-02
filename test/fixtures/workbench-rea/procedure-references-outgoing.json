@@ -1,0 +1,254 @@
+{
+ "evidence_id": "ev_c391a72ac997791f19587545bd84ee3b5e4ade3655adbb21047ad6c8ebfbe6a8",
+ "operation": "procedure_references",
+ "subject": {
+  "identity": {
+   "kind": "file",
+   "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+   "selection": null,
+   "format": "pe",
+   "architecture": "x86_64"
+  },
+  "name": "notepad.exe"
+ },
+ "provider": {
+  "id": "ghidra",
+  "name": "Ghidra",
+  "version": "12.2"
+ },
+ "normalized_result": {
+  "procedure": {
+   "address": "0x140001094",
+   "name": "FUN_140001094"
+  },
+  "direction": "outgoing",
+  "references": [
+   {
+    "source_address": "0x14000119a",
+    "target_address": "0x1400012dc",
+    "source_procedure": {
+     "address": "0x140001094",
+     "name": "FUN_140001094",
+     "symbol": {
+      "primary": true,
+      "dynamic": false,
+      "external": false,
+      "type": "function",
+      "source": "default"
+     },
+     "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+     },
+     "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+       {
+        "start": "0x140001094",
+        "end": "0x1400011b3"
+       }
+      ],
+      "total_bytes": 288,
+      "span_bytes": 288,
+      "non_contiguous": false,
+      "contains_entry": true
+     }
+    },
+    "target_procedure": {
+     "address": "0x1400012dc",
+     "name": "FUN_1400012dc",
+     "symbol": {
+      "primary": true,
+      "dynamic": false,
+      "external": false,
+      "type": "function",
+      "source": "default"
+     },
+     "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+     },
+     "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+       {
+        "start": "0x1400012dc",
+        "end": "0x140001378"
+       }
+      ],
+      "total_bytes": 157,
+      "span_bytes": 157,
+      "non_contiguous": false,
+      "contains_entry": true
+     }
+    },
+    "kind": {
+     "available": true,
+     "provenance": "ghidra-reference-manager",
+     "type": "UNCONDITIONAL_CALL",
+     "flow": true,
+     "call": true,
+     "jump": false,
+     "data": false,
+     "read": false,
+     "write": false,
+     "indirect": false,
+     "computed": false,
+     "conditional": false,
+     "terminal": false,
+     "primary": true,
+     "operand_index": 0,
+     "external": false
+    }
+   },
+   {
+    "source_address": "0x1400011a6",
+    "target_address": "0x1400019f0",
+    "source_procedure": {
+     "address": "0x140001094",
+     "name": "FUN_140001094",
+     "symbol": {
+      "primary": true,
+      "dynamic": false,
+      "external": false,
+      "type": "function",
+      "source": "default"
+     },
+     "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+     },
+     "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+       {
+        "start": "0x140001094",
+        "end": "0x1400011b3"
+       }
+      ],
+      "total_bytes": 288,
+      "span_bytes": 288,
+      "non_contiguous": false,
+      "contains_entry": true
+     }
+    },
+    "target_procedure": {
+     "address": "0x1400019f0",
+     "name": "__security_check_cookie",
+     "symbol": {
+      "primary": true,
+      "dynamic": false,
+      "external": false,
+      "type": "function",
+      "source": "analysis"
+     },
+     "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+     },
+     "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+       {
+        "start": "0x1400019f0",
+        "end": "0x140001a0d"
+       }
+      ],
+      "total_bytes": 30,
+      "span_bytes": 30,
+      "non_contiguous": false,
+      "contains_entry": true
+     }
+    },
+    "kind": {
+     "available": true,
+     "provenance": "ghidra-reference-manager",
+     "type": "UNCONDITIONAL_CALL",
+     "flow": true,
+     "call": true,
+     "jump": false,
+     "data": false,
+     "read": false,
+     "write": false,
+     "indirect": false,
+     "computed": false,
+     "conditional": false,
+     "terminal": false,
+     "primary": true,
+     "operand_index": 0,
+     "external": false
+    }
+   },
+   {
+    "source_address": "0x140001096",
+    "target_address": "stack:0xffffffffffffffd9",
+    "source_procedure": {
+     "address": "0x140001094",
+     "name": "FUN_140001094",
+     "symbol": {
+      "primary": true,
+      "dynamic": false,
+      "external": false,
+      "type": "function",
+      "source": "default"
+     },
+     "classification": {
+      "external": false,
+      "thunk": false,
+      "thunk_target": null,
+      "provenance": "ghidra-function-manager"
+     },
+     "body": {
+      "available": true,
+      "provenance": "ghidra-function-body-address-set",
+      "ranges": [
+       {
+        "start": "0x140001094",
+        "end": "0x1400011b3"
+       }
+      ],
+      "total_bytes": 288,
+      "span_bytes": 288,
+      "non_contiguous": false,
+      "contains_entry": true
+     }
+    },
+    "target_procedure": null,
+    "kind": {
+     "available": true,
+     "provenance": "ghidra-reference-manager",
+     "type": "DATA",
+     "flow": false,
+     "call": false,
+     "jump": false,
+     "data": true,
+     "read": false,
+     "write": false,
+     "indirect": false,
+     "computed": false,
+     "conditional": false,
+     "terminal": false,
+     "primary": true,
+     "operand_index": 0,
+     "external": false
+    }
+   }
+  ],
+  "unresolved_calls": []
+ },
+ "limitations": [
+  "References cover the complete Ghidra function-body AddressSet and exact entry, including instruction-interior destinations and embedded-data sources; an enclosing address span does not establish function ownership."
+ ]
+}

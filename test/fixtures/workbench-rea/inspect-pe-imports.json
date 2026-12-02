@@ -1,0 +1,187 @@
+{
+ "evidence_id": "ev_3fcc8ab90e8222033f3c5600c9d4ad6e636f958f781c6671961fdbea134bed64",
+ "operation": "inspect_pe_imports",
+ "normalized_result": {
+  "format": "pe32-plus",
+  "architecture": "amd64",
+  "bits": 64,
+  "imports": [
+   {
+    "index": 0,
+    "name": "GDI32.dll",
+    "name_rva": 203428,
+    "original_first_thunk_rva": 200224,
+    "first_thunk_rva": 170296,
+    "time_date_stamp": 0,
+    "forwarder_chain": 0,
+    "location": {
+     "offset": 199104,
+     "bytes": 20
+    },
+    "functions": [
+     {
+      "hint": 922,
+      "name": "SetMapMode",
+      "ordinal": null,
+      "ilt_rva": 200224,
+      "iat_rva": 170296,
+      "thunk_hex": "319f4"
+     },
+     {
+      "hint": 942,
+      "name": "SetViewportExtEx",
+      "ordinal": null,
+      "ilt_rva": 200232,
+      "iat_rva": 170304,
+      "thunk_hex": "31a02"
+     },
+     {
+      "hint": 946,
+      "name": "SetWindowExtEx",
+      "ordinal": null,
+      "ilt_rva": 200240,
+      "iat_rva": 170312,
+      "thunk_hex": "31a16"
+     },
+     {
+      "hint": 768,
+      "name": "LPtoDP",
+      "ordinal": null,
+      "ilt_rva": 200248,
+      "iat_rva": 170320,
+      "thunk_hex": "31a28"
+     }
+    ]
+   },
+   {
+    "index": 1,
+    "name": "USER32.dll",
+    "name_rva": 204922,
+    "original_first_thunk_rva": 200432,
+    "first_thunk_rva": 170504,
+    "time_date_stamp": 0,
+    "forwarder_chain": 0,
+    "location": {
+     "offset": 199124,
+     "bytes": 20
+    },
+    "functions": [
+     {
+      "hint": 706,
+      "name": "PostQuitMessage",
+      "ordinal": null,
+      "ilt_rva": 200432,
+      "iat_rva": 170504,
+      "thunk_hex": "31b74"
+     },
+     {
+      "hint": 18,
+      "name": "BeginPaint",
+      "ordinal": null,
+      "ilt_rva": 200440,
+      "iat_rva": 170512,
+      "thunk_hex": "31b86"
+     },
+     {
+      "hint": 252,
+      "name": "EndPaint",
+      "ordinal": null,
+      "ilt_rva": 200448,
+      "iat_rva": 170520,
+      "thunk_hex": "31b94"
+     },
+     {
+      "hint": 281,
+      "name": "FillRect",
+      "ordinal": null,
+      "ilt_rva": 200456,
+      "iat_rva": 170528,
+      "thunk_hex": "31ba0"
+     }
+    ]
+   },
+   {
+    "index": 2,
+    "name": "api-ms-win-crt-string-l1-1-0.dll",
+    "name_rva": 205026,
+    "original_first_thunk_rva": 202912,
+    "first_thunk_rva": 172984,
+    "time_date_stamp": 0,
+    "forwarder_chain": 0,
+    "location": {
+     "offset": 199144,
+     "bytes": 20
+    },
+    "functions": [
+     {
+      "hint": 158,
+      "name": "wcscmp",
+      "ordinal": null,
+      "ilt_rva": 202912,
+      "iat_rva": 172984,
+      "thunk_hex": "336a0"
+     },
+     {
+      "hint": 169,
+      "name": "wcsnlen",
+      "ordinal": null,
+      "ilt_rva": 202920,
+      "iat_rva": 172992,
+      "thunk_hex": "32086"
+     },
+     {
+      "hint": 131,
+      "name": "memset",
+      "ordinal": null,
+      "ilt_rva": 202928,
+      "iat_rva": 173000,
+      "thunk_hex": "323ec"
+     }
+    ]
+   }
+  ],
+  "delay_imports": [
+   {
+    "index": 0,
+    "name": "ADVAPI32.dll",
+    "name_rva": 174080,
+    "attributes": 1,
+    "import_address_table_rva": 233472,
+    "import_name_table_rva": 197824,
+    "bound_import_rva": 198576,
+    "unload_information_table_rva": 0,
+    "module_handle_rva": 217768,
+    "time_date_stamp": 0,
+    "location": {
+     "offset": 197600,
+     "bytes": 32
+    },
+    "functions": [
+     {
+      "hint": 234,
+      "name": "DecryptFileW",
+      "ordinal": null,
+      "ilt_rva": 197824,
+      "iat_rva": 233472,
+      "thunk_hex": "305d6"
+     },
+     {
+      "hint": 239,
+      "name": "DuplicateEncryptionInfoFile",
+      "ordinal": null,
+      "ilt_rva": 197832,
+      "iat_rva": 233480,
+      "thunk_hex": "305b8"
+     }
+    ]
+   }
+  ],
+  "coverage": {
+   "status": "complete",
+   "reason": null,
+   "examined_dlls": 56,
+   "imports": 315,
+   "delay_imports": 25
+  }
+ }
+}

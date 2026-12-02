@@ -1,0 +1,7 @@
+release/
+node_modules/
+sandbox/*.exe
+*.zip
+*.log
+.DS_Store
+Thumbs.db

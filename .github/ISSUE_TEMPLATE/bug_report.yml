@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in TwinStudio does not work as it should.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. Please do not include API keys, passwords or private files.
+        For a security problem, use Security → Report a vulnerability instead of this form.
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: What did you try, what happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: TwinStudio version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and app language
+      placeholder: Windows 10.0.26100 (x64), language en
+  - type: dropdown
+    id: builder
+    attributes:
+      label: Which AI built the project? (if it matters)
+      options:
+        - Not about a build
+        - Automatic (built-in starter)
+        - Local or home-network model
+        - Cloud AI
+        - Claude Code or OpenCode

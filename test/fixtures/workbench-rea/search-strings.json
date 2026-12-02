@@ -1,0 +1,123 @@
+{
+ "evidence_id": "ev_9f7717b02aa728fe1a306131be522bf003a6ffc72e9baca236ffbe7c96038153",
+ "operation": "search_strings",
+ "subject": {
+  "identity": {
+   "kind": "file",
+   "sha256": "2d0b3948c1edc5c6a1d1f3e3658613252cfbbfa1b98b46cb7cc8e5bf2efb158f",
+   "selection": null,
+   "format": "pe",
+   "architecture": "x86_64"
+  },
+  "name": "notepad.exe"
+ },
+ "provider": {
+  "id": "ghidra",
+  "name": "Ghidra",
+  "version": "12.2"
+ },
+ "normalized_result": [
+  {
+   "address": "0x14002a7c0",
+   "value": "Unknown exception",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 18
+   }
+  },
+  {
+   "address": "0x14002a7d8",
+   "value": "bad allocation",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 15
+   }
+  },
+  {
+   "address": "0x14002a7e8",
+   "value": "bad array new length",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 21
+   }
+  },
+  {
+   "address": "0x14002a800",
+   "value": "ADVAPI32.dll",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 13
+   }
+  },
+  {
+   "address": "0x14002a810",
+   "value": "COMDLG32.dll",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 13
+   }
+  },
+  {
+   "address": "0x14002a820",
+   "value": "PROPSYS.dll",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 12
+   }
+  },
+  {
+   "address": "0x14002a900",
+   "value": "%hs(%u)\\%hs!%p: ",
+   "string": {
+    "encoding": "UTF-16",
+    "termination": "present_or_not_required",
+    "byte_length": 34
+   }
+  },
+  {
+   "address": "0x14002a928",
+   "value": "%hs!%p: ",
+   "string": {
+    "encoding": "UTF-16",
+    "termination": "present_or_not_required",
+    "byte_length": 18
+   }
+  },
+  {
+   "address": "0x14002a940",
+   "value": "(caller: %p) ",
+   "string": {
+    "encoding": "UTF-16",
+    "termination": "present_or_not_required",
+    "byte_length": 28
+   }
+  },
+  {
+   "address": "0x14002a960",
+   "value": "%hs(%d) tid(%x) %08X %ws",
+   "string": {
+    "encoding": "UTF-16",
+    "termination": "present_or_not_required",
+    "byte_length": 50
+   }
+  },
+  {
+   "address": "0x14003a770",
+   "value": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\r\n<!-- Copyright (c) Microsoft Corporation -->\r\n<assembly xmlns=\"urn:schemas-microsoft-com:asm.v1\" manifestVersion=\"1.0\">\r\n<assemblyIdentity\r\n    name=\"Microsoft.Windows.Shell.notepad\"\r\n    processorArchitecture=\"amd64\"\r\n    version=\"5.1.0.0\"\r\n    type=\"win32\"/>\r\n<description>Windows Shell</description>\r\n<dependency>\r\n    <dependentAssembly>\r\n        <assemblyIdentity\r\n            type=\"win32\"\r\n            name=\"Microsoft.Windows.Common-Controls\"\r\n            version=\"6.0.0.0\"\r\n            processorArchitecture=\"*\"\r\n            publicKeyToken=\"6595b64144ccf1df\"\r\n            language=\"*\"\r\n        />\r\n    </dependentAssembly>\r\n</dependency>\r\n<trustInfo xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <security>\r\n        <requestedPrivileges>\r\n            <requestedExecutionLevel level=\"asInvoker\" uiAccess=\"false\"/>\r\n        </requestedPrivileges>\r\n    </security>\r\n</trustInfo>\r\n<application xmlns=\"urn:schemas-microsoft-com:asm.v3\">\r\n    <windowsSettings xmlns:ws2=\"http://schemas.microsoft.com/SMI/2016/WindowsSettings\">\r\n        <ws2:dpiAwareness>PerMonitorV2</ws2:dpiAwareness>\r\n        <ws2:longPathAware>true</ws2:longPathAware>\r\n    </windowsSettings>\r\n</application>\r\n</assembly>\r\n",
+   "string": {
+    "encoding": "US-ASCII",
+    "termination": "present_or_not_required",
+    "byte_length": 1253
+   }
+  }
+ ],
+ "limitations": [
+  "Only Ghidra-defined string Data is observed; packed or undefined string bytes may be absent. Completeness applies to that inventory, and an empty search does not establish that text is absent from the artifact. If an address is known, use read_bytes and xrefs to inspect bytes and references."
+ ]
+}
