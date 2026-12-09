@@ -37,7 +37,7 @@ TwinStudio تطبيق لسطح المكتب على Windows لصنع مواقعك
 - **نموذج محلي** على جهازك (أي خادم متوافق مع OpenAI، مثل llama.cpp أو LM Studio أو Ollama)،
 - **نموذج على شبكتك المنزلية**،
 - **ذكاء اصطناعي سحابي** بمفتاح API الخاص بك (OpenAI أو Anthropic أو Gemini أو NVIDIA أو OpenRouter)،
-- **وكيل برمجة** مثبّت لديك مسبقًا (Claude Code أو OpenCode).
+- **وكيل برمجة**: Claude Code إن كان لديك، أو OpenCode الذي يثبّته لك TwinStudio بنقرة واحدة.
 
 ## ما الذي يمكنك صنعه
 

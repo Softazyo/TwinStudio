@@ -35,7 +35,7 @@ Tehisintellekti valid sina:
 - **kohalik mudel** sinu enda arvutis (mis tahes OpenAI-ga ühilduv server, näiteks llama.cpp, LM Studio või Ollama),
 - **mudel sinu koduvõrgus**,
 - **pilve-tehisintellekt** sinu enda API-võtmega (OpenAI, Anthropic, Gemini, NVIDIA või OpenRouter),
-- **programmeerimisagent**, mis sul juba on paigaldatud (Claude Code või OpenCode).
+- **programmeerimisagent**: Claude Code, kui see sul on, või OpenCode, mille TwinStudio sulle ühe klõpsuga paigaldab.
 
 ## Mida saad teha
 

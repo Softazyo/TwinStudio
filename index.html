@@ -190,6 +190,11 @@
             </select>
             <span id="game-engine-note" class="form-note" data-i18n="brief.gameEngine.note">For a game a coding agent builds. Godot: scenes and scripts, checked with Godot. Rust: Rust code with macroquad. Unreal Engine: C++, the level built in code. Unity: C# scripts, the level built in code. Rust, Unreal and Unity games are built and run in TwinStudio’s safety box. Set the engine up in Settings → Engines first.</span>
           </label>
+          <div id="game-agent-hint" class="game-agent-hint" hidden>
+            <p class="form-note" data-i18n="agents.gameHint">Games come out best when a coding agent builds them, and there is none on this PC yet. TwinStudio can install OpenCode for you in one click; it then uses the AI you set up in Settings.</p>
+            <button type="button" id="game-agent-install" class="primary" data-i18n="agents.installOpenCode">Install OpenCode</button>
+            <p class="form-note" id="game-agent-status" role="status"></p>
+          </div>
           <label id="code-tool-type" hidden><span data-i18n="brief.codeToolType">What kind of tool?</span>
             <select name="codeToolType" disabled>
               <option value="" data-i18n="tool.later">Choose later</option>

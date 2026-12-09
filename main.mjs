@@ -27,7 +27,7 @@ import { askContext, buildCodeIndex, cachedImports, cachedStrings, callersOf, fi
 import { cacheFolder, checkQuestion, checkWorkbenchBuilder, codeLimit, displayCode, filterFunctions, findFunction, fitWorkbenchQuestion, functionPath, indexName, isUiMode, journalName, parseCitations, readManifest, runCounts, uiModeFrom } from './workbench.mjs';
 import { checkChangeRequest, draftFolder, draftRecord, isChangeMode, isDraftSide, publicDraft, readDraft } from './ask-change.mjs';
 import { applyProjectSafety, approvalFor, asksQuestions, checkAnswers, checkProjectSafety, checkSafetyPreferences, cloudApproval, consentStep, effectiveAutoMode, localQuestionTimeout, parseQuestions, projectSafety, publicQuestions, questionsRecord, safetyBrief, safetyDefaults, safetyPreferences } from './safety.mjs';
-import { folderFingerprint, agentById, agentCatalogue, agentCommand, agentProgram, agentDestination, agentEnv, AgentError, agentErrors, agentPrompt, agentRunTimeout, checkTree, copyTree, detectAgent, exportName, isAgentId, isModelName, listClaudeModels, listOpenCodeModels, readOpenCodeConfig, runAgent, TreeError } from './agents.mjs';
+import { folderFingerprint, agentById, agentCatalogue, agentCommand, agentProgram, agentDestination, agentEnv, AgentError, agentErrors, agentPrompt, agentRunTimeout, checkTree, cloudBaseUrls, copyTree, detectAgent, exportName, isAgentId, isModelName, isTwinStudioModel, listClaudeModels, listOpenCodeModels, readOpenCodeConfig, runAgent, TreeError, twinStudioModels, twinStudioProvider, twinStudioProviderConfig } from './agents.mjs';
 import { createSiteRegistry, siteScheme } from './site-serve.mjs';
 import { githubRepo, isReleasePage, isRepo, isUpdateSetting, issueLink, latestRelease } from './release-info.mjs';
 import { addPluginApproval, checkPlugin, commandHash, commandLine, createApprovals, createPluginManager, createToolRun, importClaude, importCodex, importEntry, isCommandConfirmed, isPluginApproved, looksSecret, pluginApprovals, pluginLimit, pluginSettings, prepareTools, publicPlugin, removePluginApproval, sameServer, sealPairs } from './plugins.mjs';
@@ -323,7 +323,7 @@ function detectAgentsNow() {
   const where = whereWith(execFile);
   agentDetecting = (async () => {
     const list = await Promise.all(agentCatalogue.map(async (entry) => {
-      const found = await detectAgent(entry, { custom: agentSettings.custom[entry.id], where, env: process.env, exec: execFile });
+      const found = await detectAgent(entry, { custom: agentSettings.custom[entry.id], managed: managedAgents()[entry.id], where, env: process.env, exec: execFile });
       let models = [];
       let mcp = {};
       if (found.found && entry.supported) {
@@ -342,15 +342,58 @@ function detectAgentsNow() {
   return agentDetecting;
 }
 const agentsKnown = async () => agentCache ?? detectAgentsNow();
+// The coding agents TwinStudio installed itself (Settings → AI Builders → Install OpenCode): agent id → program.
+// Set in the ready handler from engines.json. agentDownloading(id): an install of that agent is running.
+let managedAgents = () => ({});
+let agentDownloading = () => false;
+// TwinStudio's own AIs that OpenCode can use (agents.mjs twinStudioModels): the local and home-network AIs that are
+// turned on and name a model, and, unless Local only is on, the cloud AIs. No keys here; see ownAIKey.
+function ownAIs() {
+  const off = new Set(preferences.disabledBuilders ?? []);
+  const list = [];
+  for (const settings of localBuilders) {
+    if (off.has(settings.id) || !settings.model) continue;
+    const context = isContextTokens(settings.contextTokens) ? settings.contextTokens : contextCache.get(settings.id)?.tokens;
+    list.push({ builder: settings.id, label: localLabel(settings), baseURL: String(settings.url).replace(/\/chat\/completions\/?$/, ''), model: settings.model, ...(context ? { context } : {}) });
+  }
+  if (!preferences.localOnly) {
+    for (const [id, saved] of cloudBuilders) {
+      if (off.has(id) || !saved?.model || !cloudBaseUrls[id]) continue;
+      list.push({ builder: id, label: cloudProviders[id].name + ' · ' + saved.model, baseURL: cloudBaseUrls[id], model: saved.model, context: cloudContext[id] ?? 128000, destination: cloudProviders[id].name });
+    }
+  }
+  return list;
+}
+// An agent's models: for OpenCode, TwinStudio's own AIs first, then OpenCode's own list.
+const agentModels = (entry) => (entry?.id === 'agent-opencode' && entry.found ? [...twinStudioModels(ownAIs()), ...(entry.models ?? [])] : entry?.models ?? []);
+// The OpenCode provider for a run with one of TwinStudio's AIs, with its key. A home-network AI goes through
+// localConnection (its address is checked again, and plain http asks once).
+async function ownAIProvider(model) {
+  const ai = ownAIs().find((entry) => twinStudioProvider(entry.builder) + '/main' === model);
+  if (!ai) throw new Error(agentErrors.model);
+  let key;
+  if (isLocalBuilder(ai.builder)) {
+    const settings = localBuilders.find(({ id }) => id === ai.builder);
+    ({ key } = await localConnection(settings));
+  } else {
+    requireCloudEnabled();
+    const saved = cloudBuilders.get(ai.builder);
+    if (!saved?.secret) throw new Error(agentErrors.model);
+    ({ result: key } = await safeStorage.decryptStringAsync(Buffer.from(saved.secret, 'base64')));
+  }
+  return twinStudioProviderConfig(ai, key);
+}
 const agentReady = (id) => isAgentId(id) && agentCache?.get(id)?.found === true && agentCache.get(id).supported === true;
 // What the window sees of an agent: found or not, its version and program path, its models and where each sends
 // the project, the default model and whether a custom program is set. Never its MCP list or environment.
 function publicAgent(entry) {
   const known = agentById(entry.id);
-  const models = (entry.models ?? []).map(({ id, name, provider, place }) => ({ id, name, provider, place }));
+  const models = agentModels(entry).map(({ id, name, provider, place }) => ({ id, name, provider, place }));
   const model = agentSettings.models[entry.id];
   return {
     id: entry.id, name: known.name, found: entry.found === true, supported: known.supported, cloud: known.cloud,
+    // OpenCode can be installed from Settings (engines.mjs downloads its Windows program).
+    ...(entry.id === 'agent-opencode' ? { installable: true, installing: agentDownloading('opencode'), ...(entry.source === 'managed' ? { managed: true } : {}) } : {}),
     ...(entry.found ? { path: entry.path, source: entry.source, ...(entry.version ? { version: entry.version } : {}) } : {}),
     ...(entry.customMissing ? { customMissing: true } : {}), custom: Boolean(agentSettings.custom[entry.id]),
     models, ...(model ? { model } : {}), ...(known.destination ? { destination: known.destination } : {}),
@@ -369,11 +412,18 @@ async function prepareAgent(id, model) {
   if (!agentById(id).supported) throw new Error(agentErrors.notSupported);
   requireEnabled(id);
   let chosen = isModelName(model) ? model : agentSettings.models[id];
+  const models = agentModels(entry);
   if (id === 'agent-opencode') {
-    if (!chosen || !entry.models.some(({ id: name }) => name === chosen)) throw new Error(agentErrors.model);
-  } else if (chosen && entry.models.length && !entry.models.some(({ id: name }) => name === chosen)) chosen = undefined;
-  const destination = agentDestination(id, chosen, entry.models);
-  return { id, name: agentById(id).name, program: entry.program, model: chosen, destination, mcp: entry.mcp ?? {} };
+    // No model chosen yet: one of TwinStudio's own AIs, so an OpenCode just installed works at once. The default
+    // builder's AI first, then one on this PC, then any.
+    if (!chosen) {
+      const own = models.filter((entry) => isTwinStudioModel(entry.id));
+      chosen = (own.find((entry) => entry.builder === preferences.defaultBuilder) ?? own.find((entry) => entry.place === 'local') ?? own[0])?.id;
+    }
+    if (!chosen || !models.some(({ id: name }) => name === chosen)) throw new Error(agentErrors.model);
+  } else if (chosen && models.length && !models.some(({ id: name }) => name === chosen)) chosen = undefined;
+  const destination = agentDestination(id, chosen, models);
+  return { id, name: agentById(id).name, program: entry.program, model: chosen, destination, mcp: entry.mcp ?? {}, ...(isTwinStudioModel(chosen) ? { own: true } : {}) };
 }
 // The cloud consent before every run of an agent that sends the project to a cloud: there is no "Always for this
 // project" for agents. Local only refuses such a run with the usual message. An OpenCode model on this PC or the
@@ -410,7 +460,9 @@ async function execAgent(run, { mode, cwd, brief, request, id, signal, engine, f
   const shop = engine === 'godot' && mode !== 'ask' && Boolean((await loadAssetSettings()).secret);
   const temp = await mkdtemp(join(tmpdir(), 'twinstudio-agent-'));
   try {
-    const command = agentCommand({ agent: run.id, mode, model: run.model, tempDir: temp, mcp: run.mcp });
+    // One of TwinStudio's own AIs: its provider (and key) for this run only, after the consent above.
+    const provider = run.own ? await ownAIProvider(run.model) : undefined;
+    const command = agentCommand({ agent: run.id, mode, model: run.model, tempDir: temp, mcp: run.mcp, provider });
     for (const file of command.files) await writeFile(file.path, file.content);
     return await runAgent({
       agent: run.id, program: run.program, args: command.args, env: agentEnv(run.id, process.env, command.env), cwd,
@@ -811,7 +863,7 @@ const isPrice = (value) => typeof value === 'number' && Number.isFinite(value) &
 function priceFor(builder, entry) {
   if (builder === 'automatic' || isLocalBuilder(builder)) return { free: true };
   // A coding agent: Claude Code always uses the cloud; OpenCode follows the step's model (this session's model list).
-  if (isAgentId(builder)) return agentDestination(builder, entry?.model, agentCache?.get(builder)?.models ?? []).cloud ? { plan: true } : { free: true };
+  if (isAgentId(builder)) return agentDestination(builder, entry?.model, agentModels(agentCache?.get(builder))).cloud ? { plan: true } : { free: true };
   const saved = cloudBuilders.get(builder);
   return saved && isPrice(saved.priceIn) && isPrice(saved.priceOut) ? { in: saved.priceIn, out: saved.priceOut } : undefined;
 }
@@ -3363,7 +3415,7 @@ else app.whenReady().then(async () => {
     agentId(id);
     if (model !== '' && !isModelName(model)) throw new Error(agentErrors.model);
     const entry = (await agentsKnown()).get(id);
-    if (model && !(entry?.models ?? []).some(({ id: name }) => name === model)) throw new Error(agentErrors.model);
+    if (model && !agentModels(entry).some(({ id: name }) => name === model)) throw new Error(agentErrors.model);
     const models = { ...agentSettings.models };
     if (model) models[id] = model;
     else delete models[id];
@@ -3402,6 +3454,12 @@ else app.whenReady().then(async () => {
   // The last REA doctor report of this session: its readable summary and the tool folders it names.
   let doctor;
   const engineDownloads = new Map();
+  // OpenCode installed from Settings → AI Builders: its opencode.exe in the engines folder (engines.mjs).
+  managedAgents = () => {
+    const path = engineSettings.tools.opencode?.installed?.path;
+    return path ? { 'agent-opencode': join(path, 'opencode.exe') } : {};
+  };
+  agentDownloading = (id) => engineDownloads.has(id);
   const findRea = () => detectRea({ custom: engineSettings.reaPath, where });
   // Godot: the folder you chose, then the version TwinStudio downloaded, then PATH and the engines folder
   // (detectTool), then a Godot in Program Files (detectGameEngines). It counts only with its program in the folder;
@@ -3635,6 +3693,8 @@ else app.whenReady().then(async () => {
       send({ id, stage: 'unpack' });
       const installed = await installDownload(plan, part, folder, { signal: controller.signal });
       await queueBriefWork(() => persistEngines({ ...engineSettings, tools: { ...engineSettings.tools, [id]: { ...engineSettings.tools[id], installed } } }));
+      // A coding agent TwinStudio installed is found at once, with TwinStudio's own AIs as its models.
+      if (id === 'opencode') { engineDownloads.delete(id); await redetect(); }
       return { installed: true, version: installed.version };
     } catch (error) {
       if (controller.signal.aborted) throw new Error('Download canceled.');

@@ -35,7 +35,7 @@ Bạn tự chọn AI:
 - một **mô hình cục bộ** trên PC của bạn (bất kỳ máy chủ nào tương thích OpenAI, như llama.cpp, LM Studio hoặc Ollama),
 - một **mô hình trong mạng gia đình** của bạn,
 - một **AI đám mây** với khóa API của riêng bạn (OpenAI, Anthropic, Gemini, NVIDIA hoặc OpenRouter),
-- một **tác tử lập trình** bạn đã cài sẵn (Claude Code hoặc OpenCode).
+- một **tác tử lập trình**: Claude Code nếu bạn có, hoặc OpenCode mà TwinStudio cài giúp bạn chỉ với một cú nhấp.
 
 ## Bạn có thể làm gì
 

@@ -417,7 +417,7 @@ test('every agent message has its English text in en.json, and the consent dialo
 test('a first build by OpenCode on a local model becomes a folder version 1 with no consent; preview loads it from its folder', () => withBackend(async ({ invoke, folder, consents, opened, previewSession, closers, opencode, sent, briefs }) => {
   const agents = await invoke('agents-status');
   const oc = agents.find(({ id }) => id === 'agent-opencode');
-  assert.deepEqual([oc.found, oc.supported, oc.source, oc.version, oc.model, oc.custom], [true, true, 'custom', '9.9.9', 'ollama/qwen-test', true]);
+  assert.deepEqual([oc.found, oc.supported, oc.source, oc.version, oc.model, oc.custom], [true, true, 'custom', '1.99.9', 'ollama/qwen-test', true]);
   assert.deepEqual(oc.models.map(({ id, place }) => [id, place]), [['ollama/qwen-test', 'local'], ['homebox/lan-model', 'home'], ['opencode/cloud-free', 'cloud']]);
   assert.ok(!('mcp' in oc), 'the MCP list stays in main');
   assert.equal(agents.find(({ id }) => id === 'agent-gemini').supported, false);

@@ -13,7 +13,7 @@ const folder = home.replace(/[\\/"]+$/, '');
 const control = existsSync(join(folder, 'control.json')) ? JSON.parse(readFileSync(join(folder, 'control.json'), 'utf8')) : {};
 const out = (value) => process.stdout.write(JSON.stringify(value) + '\n');
 
-if (args[0] === '--version') { console.log(kind === 'claude' ? '9.9.9 (Claude Code)' : '9.9.9'); process.exit(0); }
+if (args[0] === '--version') { console.log(kind === 'claude' ? '9.9.9 (Claude Code)' : '1.99.9'); process.exit(0); }
 if (args[0] === '--help') {
   console.log('Usage: claude [options]\n  --model <model>   Model for the current session. Provide an alias for the latest\n                    model (e.g. \'fable\', \'opus\', or \'sonnet\') or a model\'s full name.\n  -n, --name <name>  Set a display name');
   process.exit(0);

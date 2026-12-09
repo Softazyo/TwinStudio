@@ -40,8 +40,12 @@ export const analysisTools = Object.freeze([
 // The folder must hold a Godot program (Godot_v4.x.y-stable_win64.exe, with its _console.exe beside it).
 export const godotTool = Object.freeze({ id: 'godot', name: 'Godot', pick: 'folder', where: ['godot'], home: (file) => dirname(file), markers: [/^godot[\w.+-]*\.exe$/i], doctor: '', known: [], managed: 'godot' });
 export const gameTools = Object.freeze([godotTool]);
+// Coding agents TwinStudio can install itself (Settings → AI Builders → Coding agents → Install): OpenCode's own
+// Windows program (opencode.exe), so no Node.js, npm or PowerShell is needed. agents.mjs finds it there.
+export const openCodeTool = Object.freeze({ id: 'opencode', name: 'OpenCode', pick: 'folder', where: [], home: (file) => dirname(file), markers: ['opencode.exe'], doctor: '', known: [], managed: 'opencode' });
+export const agentInstallTools = Object.freeze([openCodeTool]);
 // Every tool with a saved folder or download in engines.json.
-export const settingsTools = Object.freeze([...analysisTools, ...gameTools]);
+export const settingsTools = Object.freeze([...analysisTools, ...gameTools, ...agentInstallTools]);
 export const isToolId = (value) => typeof value === 'string' && settingsTools.some(({ id }) => id === value);
 export const toolById = (id) => settingsTools.find((tool) => tool.id === id);
 
@@ -57,6 +61,11 @@ export const downloadSources = Object.freeze({
   // Godot: the standard Windows x64 build (Godot_v4.7.2-stable_win64.exe.zip, checked 2026-11-27), never the .NET
   // (mono), 32-bit or arm64 one. GitHub publishes a SHA-256 digest for every asset of its releases.
   godot: { repo: 'godotengine/godot', asset: /^Godot_v\d+(?:\.\d+){1,3}-stable_win64\.exe\.zip$/, page: 'https://github.com/godotengine/godot/releases', kind: 'zip' },
+  // OpenCode: the standard Windows x64 build (opencode-windows-x64.zip, one opencode.exe), never the arm64 or
+  // -baseline one. The project moved from sst/opencode to anomalyco/opencode. tag: only the 1.x line, whose command
+  // line agents.mjs was checked against (v1.19.6, 2026-12-09); OpenCode 2 changed its flags (no --pure, a background
+  // service), and 1.x is still released beside it.
+  opencode: { repo: 'anomalyco/opencode', asset: /^opencode-windows-x64\.zip$/, page: 'https://github.com/anomalyco/opencode/releases', kind: 'zip', tag: /^v1\.\d+\.\d+$/ },
 });
 export const isDownloadable = (id) => Object.hasOwn(downloadSources, id);
 export const officialPages = Object.freeze(Object.values(downloadSources).map(({ page }) => page));
@@ -355,13 +364,24 @@ export const releaseVersion = (tag) => safeVersion(String(tag ?? '').match(/\d+(
 export async function planDownload(id, { fetchImpl = globalThis.fetch, signal } = {}) {
   if (!isDownloadable(id)) throw new EngineError('TwinStudio cannot download this tool.', 'tool');
   const source = downloadSources[id];
-  const api = 'https://api.github.com/repos/' + source.repo + '/releases/latest';
-  let response;
-  try {
-    response = await fetchImpl(api, { method: 'GET', redirect: 'error', headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'TwinStudio' }, signal: signal ?? AbortSignal.timeout(15000) });
-  } catch { throw new EngineError('GitHub could not be reached. Check your connection and try again.', 'release'); }
-  if (!response.ok) { await response.body?.cancel().catch(() => {}); throw new EngineError('GitHub could not be reached. Check your connection and try again.', 'release'); }
-  const release = await readJsonLimited(response, 4 * 1024 * 1024);
+  const ask = async (address) => {
+    let response;
+    try {
+      response = await fetchImpl(address, { method: 'GET', redirect: 'error', headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'TwinStudio' }, signal: signal ?? AbortSignal.timeout(15000) });
+    } catch { throw new EngineError('GitHub could not be reached. Check your connection and try again.', 'release'); }
+    if (!response.ok) { await response.body?.cancel().catch(() => {}); throw new EngineError('GitHub could not be reached. Check your connection and try again.', 'release'); }
+    return readJsonLimited(response, 8 * 1024 * 1024);
+  };
+  let release;
+  if (source.tag) {
+    // The newest full release of the allowed line: up to five pages of 30 releases, newest first.
+    for (let page = 1; page <= 5 && !release; page++) {
+      const list = await ask('https://api.github.com/repos/' + source.repo + '/releases?per_page=30&page=' + page);
+      if (!Array.isArray(list) || !list.length) break;
+      release = list.find((entry) => entry?.draft !== true && entry?.prerelease !== true && typeof entry?.tag_name === 'string' && source.tag.test(entry.tag_name));
+    }
+    if (!release) throw new EngineError('The latest release has no Windows download TwinStudio recognizes. Use the official download page.', 'no-asset', { page: source.page });
+  } else release = await ask('https://api.github.com/repos/' + source.repo + '/releases/latest');
   const assets = Array.isArray(release?.assets) ? release.assets : [];
   const asset = assets.find((entry) => typeof entry?.name === 'string' && source.asset.test(entry.name));
   if (!asset) throw new EngineError('The latest release has no Windows download TwinStudio recognizes. Use the official download page.', 'no-asset', { page: source.page });

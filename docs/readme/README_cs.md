@@ -35,7 +35,7 @@ AI si vybíráte vy:
 - **místní model** na vašem počítači (jakýkoli server kompatibilní s OpenAI, například llama.cpp, LM Studio nebo Ollama),
 - **model ve vaší domácí síti**,
 - **cloudovou AI** s vlastním klíčem API (OpenAI, Anthropic, Gemini, NVIDIA nebo OpenRouter),
-- **programovacího agenta**, kterého už máte nainstalovaného (Claude Code nebo OpenCode).
+- **programovacího agenta**: Claude Code, pokud ho máte, nebo OpenCode, který vám TwinStudio nainstaluje jedním kliknutím.
 
 ## Co můžete vytvořit
 

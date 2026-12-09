@@ -35,7 +35,7 @@ TwinStudio は、AI を使って自分だけの Web サイト、小さなアプ�
 - 自分の PC 上の **ローカルモデル**（llama.cpp、LM Studio、Ollama など、OpenAI 互換のサーバーなら何でも）
 - **自宅のネットワーク上のモデル**
 - 自分の API キーで使う **クラウド AI**（OpenAI、Anthropic、Gemini、NVIDIA、OpenRouter）
-- すでにインストールしてある **コーディングエージェント**（Claude Code または OpenCode）
+- **コーディングエージェント**：お持ちなら Claude Code、または TwinStudio がワンクリックでインストールする OpenCode
 
 ## 作れるもの
 

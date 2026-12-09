@@ -156,13 +156,16 @@ export const versionIn = (text) => clip(String(text ?? '').match(versionPattern)
 
 // One agent: { id, name, found, supported, source: 'custom' | 'path' | 'known', path, program, version } or
 // { id, name, found: false, supported, customMissing? }.
-export async function detectAgent(entry, { custom, where, env = process.env, exists = isFile, readText, exec } = {}) {
+// managed: the program TwinStudio installed itself (engines.mjs, OpenCode's opencode.exe); it comes after a program
+// the owner picked and before PATH, as a downloaded engine does.
+export async function detectAgent(entry, { custom, managed, where, env = process.env, exists = isFile, readText, exec } = {}) {
   const base = { id: entry.id, name: entry.name, supported: entry.supported };
   let hit;
   if (custom) {
     const program = await agentProgram(custom, { exists, readText });
     if (program) hit = { source: 'custom', path: custom, program };
   }
+  if (!hit && managed && extname(managed).toLowerCase() === '.exe' && await exists(managed)) hit = { source: 'managed', path: managed, program: managed };
   if (!hit && where) {
     let found = '';
     try { found = await where(entry.command); } catch {}
@@ -178,10 +181,50 @@ export async function detectAgent(entry, { custom, where, env = process.env, exi
   }
   if (!hit) return { ...base, found: false, ...(custom ? { customMissing: true } : {}) };
   const version = exec ? versionIn(await readProgram(hit.program, ['--version'], { exec, env: minimalEnv(env) })) : '';
+  // OpenCode 2 changed the command line TwinStudio uses (no --pure, a background service): it counts as not found,
+  // so Settings offers to install the 1.x OpenCode TwinStudio runs.
+  if (entry.id === 'agent-opencode' && Number(version.split('.')[0]) >= 2) return { ...base, found: false, tooNew: version };
   return { ...base, found: true, ...hit, ...(version ? { version } : {}) };
 }
-export async function detectAgents({ custom = {}, ...options } = {}) {
-  return Promise.all(agentCatalogue.map((entry) => detectAgent(entry, { ...options, custom: custom[entry.id] })));
+export async function detectAgents({ custom = {}, managed = {}, ...options } = {}) {
+  return Promise.all(agentCatalogue.map((entry) => detectAgent(entry, { ...options, custom: custom[entry.id], managed: managed[entry.id] })));
+}
+
+// ── TwinStudio's own AIs for OpenCode ──
+// The local, home-network and cloud AIs set up in Settings → AI Builders are offered to OpenCode as models, so an
+// OpenCode TwinStudio installed works at once, without `opencode auth login`. Each AI is its own OpenCode provider
+// ("twinstudio-<builder>"), added for one run only through OPENCODE_CONFIG_CONTENT: the owner's OpenCode config files
+// are never written, and the key lives only in that run's environment.
+export const twinStudioProviderPrefix = 'twinstudio-';
+// The OpenAI-compatible address of each cloud provider (its chat/completions address without that ending).
+export const cloudBaseUrls = Object.freeze({
+  'cloud-openai': 'https://api.openai.com/v1',
+  'cloud-anthropic': 'https://api.anthropic.com/v1',
+  'cloud-gemini': 'https://generativelanguage.googleapis.com/v1beta/openai',
+  'cloud-nvidia': 'https://integrate.api.nvidia.com/v1',
+  'cloud-openrouter': 'https://openrouter.ai/api/v1',
+});
+// "local-ai:1b2c…" → "twinstudio-local-ai-1b2c…": an OpenCode provider name ([\w.-] only).
+export const twinStudioProvider = (builder) => twinStudioProviderPrefix + String(builder).replace(/[^\w.-]/g, '-').slice(0, 80);
+export const isTwinStudioModel = (model) => typeof model === 'string' && model.startsWith(twinStudioProviderPrefix) && /^twinstudio-[\w.-]+\/main$/.test(model);
+// ais: [{ builder, label, baseURL, model, context?, destination? }] (destination: the cloud provider's name, for the consent) → the entries of OpenCode's model list ("twinstudio-…/main").
+export function twinStudioModels(ais = []) {
+  return ais.filter((ai) => typeof ai?.builder === 'string' && typeof ai.baseURL === 'string' && ai.model).slice(0, 40).map((ai) => {
+    let host = '';
+    try { host = new URL(ai.baseURL).host; } catch {}
+    return { id: twinStudioProvider(ai.builder) + '/main', name: clip(ai.label, 120) || clip(ai.model, 120), provider: clip(ai.destination, 80) || 'TwinStudio', place: hostPlace(ai.baseURL), ...(host ? { host: clip(host, 120) } : {}), builder: ai.builder };
+  });
+}
+// The OpenCode provider config for one TwinStudio AI (with its key, when it has one).
+export function twinStudioProviderConfig(ai, key) {
+  const context = Number.isInteger(ai.context) && ai.context >= 1024 ? ai.context : 32768;
+  return {
+    [twinStudioProvider(ai.builder)]: {
+      npm: '@ai-sdk/openai-compatible', name: 'TwinStudio: ' + (clip(ai.label, 80) || 'AI'),
+      options: { baseURL: ai.baseURL, ...(key ? { apiKey: key } : { apiKey: 'twinstudio' }) },
+      models: { main: { id: ai.model, name: clip(ai.label, 120) || clip(ai.model, 120), tool_call: true, limit: { context, output: Math.min(16384, Math.max(2048, Math.floor(context / 4))) } } },
+    },
+  };
 }
 
 // ── Where a model sends the project ──
@@ -323,7 +366,8 @@ export const openCodeMcpOff = (mcp = {}) => Object.fromEntries(Object.entries(mc
 // { args, env, files }: the arguments, the variables added to the minimal environment, and the files to write into
 // the run's own temporary folder (never the work folder) before it starts. mode: 'build' | 'change' | 'fix' | 'ask'
 // (fix: a Godot game's errors sent back, which edits files like a change).
-export function agentCommand({ agent, mode, model, tempDir, mcp = {} }) {
+// provider: for a TwinStudio AI (twinStudioProviderConfig), the one OpenCode provider this run uses.
+export function agentCommand({ agent, mode, model, tempDir, mcp = {}, provider }) {
   const write = mode !== 'ask';
   if (agent === 'agent-claude') {
     const tools = (write ? claudeWriteTools : claudeReadTools).join(',');
@@ -339,11 +383,12 @@ export function agentCommand({ agent, mode, model, tempDir, mcp = {} }) {
   }
   if (agent === 'agent-opencode') {
     const off = openCodeMcpOff(mcp);
+    const content = { ...(Object.keys(off).length ? { mcp: off } : {}), ...(provider && typeof provider === 'object' ? { provider } : {}) };
     return {
       args: ['run', '--format', 'json', '--pure', ...(model ? ['--model', model] : []), '--title', 'TwinStudio'],
       env: {
         OPENCODE_PERMISSION: JSON.stringify(openCodePermission(write)),
-        ...(Object.keys(off).length ? { OPENCODE_CONFIG_CONTENT: JSON.stringify({ mcp: off }) } : {}),
+        ...(Object.keys(content).length ? { OPENCODE_CONFIG_CONTENT: JSON.stringify(content) } : {}),
         OPENCODE_DISABLE_PROJECT_CONFIG: '1', OPENCODE_DISABLE_CLAUDE_CODE: '1', OPENCODE_DISABLE_EXTERNAL_SKILLS: '1',
         OPENCODE_DISABLE_AUTOUPDATE: '1', OPENCODE_DISABLE_LSP_DOWNLOAD: '1', NO_COLOR: '1',
       },

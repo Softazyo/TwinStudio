@@ -35,7 +35,7 @@ C'est vous qui choisissez l'IA :
 - un **modèle local** sur votre propre PC (n'importe quel serveur compatible OpenAI, comme llama.cpp, LM Studio ou Ollama),
 - un **modèle sur votre réseau domestique**,
 - une **IA cloud** avec votre propre clé API (OpenAI, Anthropic, Gemini, NVIDIA ou OpenRouter),
-- un **agent de code** que vous avez déjà installé (Claude Code ou OpenCode).
+- un **agent de code** : Claude Code si vous l’avez, ou OpenCode, que TwinStudio installe pour vous en un clic.
 
 ## Ce que vous pouvez créer
 

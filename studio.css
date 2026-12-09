@@ -597,6 +597,14 @@ body[data-flavor=game] :is(.compare-diffs,.version-label,.likeness-widths) { fon
 .engine-row[data-found=true] .engine-dot { background:color-mix(in srgb,var(--accent-text) 80%,var(--ink)); }
 [data-theme=light] .engine-row[data-found=true] .engine-dot { background:color-mix(in srgb,var(--accent) 85%,var(--ink)); }
 .engine-path { font:12px var(--mono); color:var(--ink2); unicode-bidi:plaintext; text-align:start; overflow-wrap:anywhere; }
+/* Install OpenCode: the progress bar in its Coding agents row, and the hint under a Game without a coding agent. */
+.ai-row progress.agent-install-progress { display:block; width:100%; height:6px; margin:4px 0 0; border:0; border-radius:999px; background:var(--track); appearance:none; -webkit-appearance:none; overflow:hidden; }
+.ai-row progress.agent-install-progress::-webkit-progress-bar { background:var(--track); border-radius:999px; box-shadow:none; }
+.ai-row progress.agent-install-progress::-webkit-progress-value { background:color-mix(in srgb,var(--wash) 70%,var(--ink)); border-radius:999px; box-shadow:none; transition:inline-size .3s; }
+[data-theme=light] .ai-row progress.agent-install-progress::-webkit-progress-value { background:color-mix(in srgb,var(--accent) 82%,var(--ink)); }
+.game-agent-hint { display:grid; gap:8px; justify-items:start; padding:12px 14px; border:1px solid var(--edge); border-radius:14px; background:var(--glass2); }
+.game-agent-hint[hidden] { display:none; }
+.game-agent-hint .form-note { margin:0; }
 .engine-row progress { flex:1 1 100%; display:block; width:100%; height:6px; margin:0; border:0; border-radius:999px; background:var(--track); appearance:none; -webkit-appearance:none; overflow:hidden; }
 .engine-row progress::-webkit-progress-bar { background:var(--track); border-radius:999px; box-shadow:none; }
 .engine-row progress::-webkit-progress-value { background:color-mix(in srgb,var(--wash) 70%,var(--ink)); border-radius:999px; box-shadow:none; transition:inline-size .3s; }

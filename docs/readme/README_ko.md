@@ -35,7 +35,7 @@ AI는 직접 고릅니다:
 - 내 PC의 **로컬 모델** (llama.cpp, LM Studio, Ollama 등 OpenAI 호환 서버라면 무엇이든),
 - **집 네트워크에 있는 모델**,
 - 내 API 키로 쓰는 **클라우드 AI** (OpenAI, Anthropic, Gemini, NVIDIA 또는 OpenRouter),
-- 이미 설치해 둔 **코딩 에이전트** (Claude Code 또는 OpenCode).
+- **코딩 에이전트**: 갖고 있다면 Claude Code, 또는 TwinStudio가 클릭 한 번으로 설치해 주는 OpenCode.
 
 ## 만들 수 있는 것
 

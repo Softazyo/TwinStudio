@@ -35,7 +35,7 @@ Du wählst die KI:
 - ein **lokales Modell** auf deinem eigenen PC (jeder OpenAI-kompatible Server, zum Beispiel llama.cpp, LM Studio oder Ollama),
 - ein **Modell in deinem Heimnetz**,
 - eine **Cloud-KI** mit deinem eigenen API-Schlüssel (OpenAI, Anthropic, Gemini, NVIDIA oder OpenRouter),
-- einen **Coding-Agenten**, den du schon installiert hast (Claude Code oder OpenCode).
+- einen **Coding-Agenten**: Claude Code, falls du es hast, oder OpenCode, das TwinStudio dir mit einem Klick installiert.
 
 ## Was du erstellen kannst
 

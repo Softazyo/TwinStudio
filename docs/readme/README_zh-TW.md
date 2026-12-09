@@ -35,7 +35,7 @@ AI 由你來選：
 - 你自己電腦上的**本機模型**（任何相容 OpenAI 的伺服器，例如 llama.cpp、LM Studio 或 Ollama），
 - **家用網路中的模型**，
 - 使用你自己 API 金鑰的**雲端 AI**（OpenAI、Anthropic、Gemini、NVIDIA 或 OpenRouter），
-- 你已經安裝的**程式設計代理**（Claude Code 或 OpenCode）。
+- **程式設計代理**：你已有的 Claude Code，或由 TwinStudio 一鍵為你安裝的 OpenCode。
 
 ## 可以做什麼
 

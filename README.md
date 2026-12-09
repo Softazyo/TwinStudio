@@ -35,7 +35,7 @@ You choose the AI:
 - a **local model** on your own PC (any OpenAI-compatible server, such as llama.cpp, LM Studio or Ollama),
 - a **model on your home network**,
 - a **cloud AI** with your own API key (OpenAI, Anthropic, Gemini, NVIDIA or OpenRouter),
-- a **coding agent** you already have installed (Claude Code or OpenCode).
+- a **coding agent**: Claude Code if you have it, or OpenCode, which TwinStudio installs for you in one click.
 
 ## What you can make
 
@@ -152,7 +152,8 @@ No safety system is perfect. Only build and run things you are comfortable runni
 - **Unreal Engine 5** for Unreal games: install it with the Epic Games Launcher, plus the Visual Studio C++ build tools, the Windows SDK and the .NET Framework 4.8 SDK. Settings → Engines → Unreal Engine shows what is missing.
 - **Unity 6** for Unity games: install a Unity 6 editor with Unity Hub (Windows Build Support (Mono) is included) and activate a Unity licence, such as the free Personal licence.
 - **REA** for the Inspect workbench: install it separately, then choose its folder in Settings → Engines if it is not found automatically.
-- **Claude Code** or **OpenCode** as coding agents: install them yourself. TwinStudio finds them on your PATH, or you can choose the program in Settings → AI Builders.
+- **OpenCode** as a coding agent: press **Install OpenCode** in Settings → AI Builders → Coding agents (or under a new Game). TwinStudio downloads OpenCode's own Windows program (the 1.x line) from its official GitHub release, checks its SHA-256, and lets it use the AIs you set up in TwinStudio, so no Node.js, PowerShell or separate sign-in is needed.
+- **Claude Code** as a coding agent: install it yourself. TwinStudio finds it (and an OpenCode you installed) on your PATH, or you can choose the program in Settings → AI Builders.
 
 ## Build from source
 

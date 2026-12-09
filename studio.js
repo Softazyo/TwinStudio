@@ -670,7 +670,11 @@ function updateGameEngine() {
   const show = mode === 'create' && fields.kind.value === 'game' && isAgentBuilder(fields.builder.value);
   el('game-engine').hidden = !show;
   fields.gameEngine.disabled = !show;
+  // A Game without any coding agent on this PC: say so, and offer to install OpenCode in one click.
+  const hint = el('game-agent-hint');
+  if (hint) hint.hidden = !(mode === 'create' && fields.kind.value === 'game' && !usableAgents().length && agentEntry('agent-opencode')?.installable);
 }
+el('game-agent-install').onclick = () => void installAgent('agent-opencode', 'game-agent-status');
 fields.gameEngine.addEventListener('change', () => updateBuilder());
 function updateKind() {
   const kind = fields.kind.value;
@@ -1892,7 +1896,9 @@ function composerState(item) {
 const placeNames = { local: 'agents.place.local', home: 'agents.place.home', cloud: 'agents.place.cloud' };
 function agentModelOptions(id) {
   const entry = agentEntry(id);
-  const options = (entry?.models ?? []).map((model) => new Option((model.name && model.name !== model.id ? model.name + ' · ' + model.id : model.id) + ' (' + t(placeNames[model.place] ?? 'agents.place.cloud') + ')', model.id));
+  // TwinStudio's own AIs (twinstudio-…/main) show by their name only, marked as TwinStudio's.
+  const own = (model) => String(model.id).startsWith('twinstudio-');
+  const options = (entry?.models ?? []).map((model) => new Option((own(model) ? 'TwinStudio · ' + (model.name || model.id) : model.name && model.name !== model.id ? model.name + ' · ' + model.id : model.id) + ' (' + t(placeNames[model.place] ?? 'agents.place.cloud') + ')', model.id));
   return id === 'agent-claude' ? [new Option(t('agents.model.default'), ''), ...options] : options;
 }
 function fillModelPicker(select, id, wanted) {
@@ -4346,6 +4352,17 @@ async function downloadEngine(tool, statusId = 'engines-tools-status') {
 }
 window.studio.onEngineProgress((value) => {
   if (!/^[a-z]{1,20}$/.test(value.id)) return;
+  // Install OpenCode (Settings → AI Builders, or the Game hint): its own progress bar and percentage.
+  if (value.id === 'opencode') {
+    if (agentInstall) agentInstall = { received: value.received, total: value.total, stage: value.stage };
+    const bar = el('agents-list').querySelector('.agent-install-progress');
+    if (bar && value.stage !== 'unpack' && value.total > 0) bar.value = Math.min(1, value.received / value.total);
+    else if (bar && value.stage === 'unpack') bar.removeAttribute('value');
+    if (!el('game-agent-hint').hidden && (value.total > 0 || value.stage === 'unpack')) {
+      el('game-agent-status').textContent = t(value.stage === 'unpack' ? 'agents.install.unpacking' : 'agents.install.percent', { percent: I18N.number(Math.floor((100 * value.received) / value.total)) });
+    }
+    return;
+  }
   engineProgress.set(value.id, value);
   const bar = el('settings-engines').querySelector('[data-engine="' + value.id + '"] progress');
   if (bar && value.stage !== 'unpack' && value.total > 0) bar.value = Math.min(1, value.received / value.total);
@@ -4960,7 +4977,41 @@ async function loadAgents(work = () => window.studio.agentsStatus(), status) {
     if (!fields.builder.value || fields.builder.value === 'automatic') fields.builder.value = effectiveBuilder();
     updateBuilder();
   }
+  updateGameEngine();
   if (shownBrief) renderProjectPage();
+}
+// Install OpenCode: main downloads OpenCode's own Windows program from its official GitHub release after a native
+// confirmation, checks its fingerprint, and finds it at once with TwinStudio's AIs as its models.
+// agentInstall: { received, total, stage } while it runs.
+let agentInstall;
+const agentInstallKey = { 'agent-opencode': 'opencode' };
+async function installAgent(id, statusId = 'agents-status') {
+  const tool = agentInstallKey[id];
+  if (!tool || agentInstall) return;
+  const status = el(statusId);
+  agentInstall = { received: 0, total: 0, stage: '' };
+  el('game-agent-install').disabled = true;
+  renderAgents();
+  show(status, () => t('agents.install.asking'));
+  try {
+    const result = await window.studio.downloadEngine(tool);
+    if (result?.refused) show(status, () => t(result.refused === 'no-digest' ? 'error.noDigest' : 'error.noAsset'));
+    else if (result?.canceled) show(status, () => t('agents.install.declined'));
+    else if (result?.installed) {
+      agentInstall = undefined;
+      await loadAgents();
+      const models = agentEntry(id)?.models ?? [];
+      show(status, () => t(models.some((model) => String(model.id).startsWith('twinstudio-')) ? 'agents.install.done' : 'agents.install.doneNoAI', { version: result.version }));
+      // OpenCode becomes the builder of the Game being created, so the next Start build uses it.
+      if (mode === 'create' && agentUsable(id) && fields.kind.value === 'game') { fields.builder.value = id; updateBuilder(); }
+    }
+  } catch (error) { show(status, () => friendly(error)); }
+  finally {
+    agentInstall = undefined;
+    el('game-agent-install').disabled = false;
+    renderAgents();
+    updateGameEngine();
+  }
 }
 const agentNotes = { 'agent-opencode': 'agents.sends.opencode', 'agent-claude': 'agents.sends.claude' };
 function renderAgents() {
@@ -4977,9 +5028,23 @@ function renderAgents() {
     meta.textContent = [
       agent.found ? (agent.version ? t('engines.found.version', { version: agent.version }) : t('engines.found')) : t(agent.customMissing ? 'agents.customMissing' : 'engines.notFound'),
       agent.found && !agent.supported ? t('agents.notSupported') : '',
-      agent.found ? t(agent.source === 'custom' ? 'agents.source.custom' : agent.source === 'known' ? 'engines.source.known' : 'engines.source.path') : '',
+      agent.found ? t(agent.source === 'custom' ? 'agents.source.custom' : agent.source === 'managed' ? 'agents.source.managed' : agent.source === 'known' ? 'engines.source.known' : 'engines.source.path') : '',
     ].filter(Boolean).join(' · ');
     text.append(name, meta);
+    // Not on this PC, and TwinStudio can install it: one click, no Node.js or PowerShell.
+    if (!agent.found && agent.installable) {
+      const hint = document.createElement('small');
+      hint.textContent = t('agents.install.note');
+      text.append(hint);
+      if (agentInstall || agent.installing) {
+        const bar = document.createElement('progress');
+        bar.className = 'agent-install-progress';
+        bar.max = 1;
+        if (agentInstall?.total > 0 && agentInstall.stage !== 'unpack') bar.value = Math.min(1, agentInstall.received / agentInstall.total);
+        bar.setAttribute('aria-label', t('agents.install.progress', { name: agent.name }));
+        text.append(bar);
+      }
+    }
     if (agent.path) {
       const path = document.createElement('small');
       path.className = 'folder-path';
@@ -5008,6 +5073,15 @@ function renderAgents() {
       select.onchange = () => void loadAgents(() => window.studio.agentModel(agent.id, select.value), 'agents.model.saved');
       label.append(caption, select);
       actions.append(label);
+    }
+    if (!agent.found && agent.installable) {
+      const install = document.createElement('button');
+      install.type = 'button';
+      install.className = 'primary';
+      install.textContent = t('agents.install', { name: agent.name });
+      install.disabled = Boolean(agentInstall || agent.installing);
+      install.onclick = () => void installAgent(agent.id);
+      actions.append(install);
     }
     const choose = document.createElement('button');
     choose.type = 'button';

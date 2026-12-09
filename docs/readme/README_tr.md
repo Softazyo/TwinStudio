@@ -35,7 +35,7 @@ Yapay zekayı siz seçersiniz:
 - kendi bilgisayarınızda bir **yerel model** (llama.cpp, LM Studio veya Ollama gibi OpenAI uyumlu herhangi bir sunucu),
 - **ev ağınızdaki bir model**,
 - kendi API anahtarınızla bir **bulut yapay zekası** (OpenAI, Anthropic, Gemini, NVIDIA veya OpenRouter),
-- zaten kurulu olan bir **kodlama ajanı** (Claude Code veya OpenCode).
+- bir **kodlama ajanı**: varsa Claude Code ya da TwinStudio'nun tek tıkla sizin için kurduğu OpenCode.
 
 ## Neler yapabilirsiniz
 
